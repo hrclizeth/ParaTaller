@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Entrenador Completo Rhythm Capture - Sad Love of the Moon (Niveles 1 al 7)</title>
+  <title>Entrenador de Ritmo - Taller de Música (Sad Love on the Moon)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
@@ -119,10 +119,15 @@
         🌙
       </div>
       <div>
-        <h1 class="text-sm sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-white via-sky-200 to-fuchsia-200 bg-clip-text text-transparent leading-tight">
-          Entrenador Completo Rhythm Capture — Sad Love of the Moon (Niveles 1 al 7)
-        </h1>
-        <p class="text-[10px] sm:text-xs text-slate-400">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-sm sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-white via-sky-200 to-fuchsia-200 bg-clip-text text-transparent leading-tight">
+            Entrenador de Ritmo - Taller de Música (Sad Love on the Moon)
+          </h1>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-gradient-to-r from-violet-600/40 to-fuchsia-600/40 text-fuchsia-100 border border-fuchsia-400/50 shadow-sm">
+            ✨ Creado por Karen Lizet Hortua Cifuentes · Entrenador de Ritmo - Taller de Música
+          </span>
+        </div>
+        <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5">
           Controles: <span class="text-sky-300 font-semibold">Q / W</span> separación · <span class="text-sky-300 font-semibold">Espacio</span> Pausar · <span class="text-sky-300 font-semibold">R</span> Reiniciar
         </p>
       </div>
@@ -146,12 +151,16 @@
       </div>
       <div class="h-5 w-px bg-slate-700/70"></div>
       <div class="flex items-center gap-1.5">
-        <button id="muteBtn" onclick="toggleMute()" title="Silenciar / Activar sonido"
+        <button id="muteBtn" onclick="toggleMute()" title="Silenciar / Activar música"
           class="w-7 h-7 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-xs transition">
           🔊
         </button>
+        <button id="sfxBtn" onclick="toggleSfx()" title="Activar / Silenciar sonido de teclas"
+          class="px-2 h-7 rounded-xl bg-sky-900/60 hover:bg-sky-800/70 border border-sky-500/40 text-sky-200 flex items-center justify-center text-[10px] font-bold transition">
+          🎹 SFX
+        </button>
         <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.65" oninput="setVolume(this.value)"
-          class="w-16 sm:w-20 cursor-pointer" title="Volumen de música">
+          class="w-14 sm:w-20 cursor-pointer" title="Volumen de música">
       </div>
     </div>
   </header>
@@ -174,13 +183,13 @@
         </div>
         <select id="levelSelect" onchange="changeLevel(this.value)"
           class="w-full bg-slate-900/95 border border-sky-500/40 text-slate-100 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-sky-400">
-          <option value="1">Nivel 1: Memoria de Dedos (Básico)</option>
-          <option value="2">Nivel 2: Alternancia y Cruces</option>
-          <option value="3">Nivel 3: Notas Largas (Mantener)</option>
-          <option value="4">Nivel 4: Acordes y Dobles</option>
-          <option value="5">Nivel 5: Desafío Mixto Progresivo</option>
-          <option value="6">Nivel 6: Simulador 4K — Sad Love (1:15)</option>
-          <option value="7" selected>★ Nivel 7: Réplica Exacta 6K (Tu Video)</option>
+          <option value="1">Nivel 1: Memoria Muscular Básica</option>
+          <option value="2">Nivel 2: Alternancia de Manos</option>
+          <option value="3">Nivel 3: Escaleras y Patrones</option>
+          <option value="4">Nivel 4: Notas Largas / Sostenidas</option>
+          <option value="5">Nivel 5: Acordes y Combinaciones</option>
+          <option value="6">Nivel 6: Simulador Real 4K — Sad Love (1:15)</option>
+          <option value="7" selected>★ Nivel 7: Réplica 6K Extendida (0:00 – 0:36)</option>
         </select>
         <p id="levelDesc" class="text-[10px] text-slate-400 mt-1 leading-snug"></p>
       </div>
@@ -208,22 +217,22 @@
         </select>
       </div>
 
-      <!-- Speed Control (0.25x to 1.25x) -->
+      <!-- Speed Control (0.30x to 1.20x) -->
       <div>
         <div class="flex items-center justify-between mb-1">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">2. Velocidad</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">2. Velocidad (0.30x – 1.20x)</span>
           <span id="speedBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">
             0.50x
           </span>
         </div>
         <div class="grid grid-cols-5 gap-1 mb-1.5">
-          <button onclick="setSpeed(0.35)" data-speed="0.35" class="speed-btn py-1 rounded-lg text-[10px] font-bold border">0.35x</button>
+          <button onclick="setSpeed(0.30)" data-speed="0.3"  class="speed-btn py-1 rounded-lg text-[10px] font-bold border">0.30x</button>
           <button onclick="setSpeed(0.50)" data-speed="0.5"  class="speed-btn py-1 rounded-lg text-[10px] font-bold border">0.50x</button>
-          <button onclick="setSpeed(0.70)" data-speed="0.7"  class="speed-btn py-1 rounded-lg text-[10px] font-bold border">0.70x</button>
-          <button onclick="setSpeed(0.85)" data-speed="0.85" class="speed-btn py-1 rounded-lg text-[10px] font-bold border">0.85x</button>
-          <button onclick="setSpeed(1.00)" data-speed="1"    class="speed-btn py-1 rounded-lg text-[10px] font-bold border">1.0x</button>
+          <button onclick="setSpeed(0.75)" data-speed="0.75" class="speed-btn py-1 rounded-lg text-[10px] font-bold border">0.75x</button>
+          <button onclick="setSpeed(1.00)" data-speed="1"    class="speed-btn py-1 rounded-lg text-[10px] font-bold border">1.00x</button>
+          <button onclick="setSpeed(1.20)" data-speed="1.2"  class="speed-btn py-1 rounded-lg text-[10px] font-bold border">1.20x</button>
         </div>
-        <input id="speedSlider" type="range" min="0.25" max="1.25" step="0.05" value="0.50" oninput="setSpeed(parseFloat(this.value))"
+        <input id="speedSlider" type="range" min="0.30" max="1.20" step="0.05" value="0.50" oninput="setSpeed(parseFloat(this.value))"
           class="w-full cursor-pointer">
       </div>
 
@@ -352,6 +361,10 @@
               class="hidden px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 transition active:scale-95">
               ↺ Repetir
             </button>
+            <button id="btnSpeedUpOverlay" onclick="speedUpAndRestart()"
+              class="hidden px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm bg-gradient-to-r from-fuchsia-500 to-violet-600 hover:from-fuchsia-400 hover:to-violet-500 text-white shadow-lg transition active:scale-95">
+              ⚡ Subir +0.10x velocidad
+            </button>
             <button id="btnNextLevelOverlay" onclick="goToNextLevel()"
               class="hidden px-5 py-2 rounded-2xl font-bold text-xs sm:text-sm bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 shadow-lg transition active:scale-95">
               Siguiente Nivel ➔
@@ -414,6 +427,16 @@
     </aside>
   </main>
 
+  <!-- Prominent Footer Credit -->
+  <footer class="w-full max-w-[1440px] mt-3 py-2.5 px-4 glass-panel rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left">
+    <span class="text-xs sm:text-sm font-extrabold bg-gradient-to-r from-sky-200 via-violet-200 to-fuchsia-200 bg-clip-text text-transparent">
+      🎵 Creado por Karen Lizet Hortua Cifuentes · Entrenador de Ritmo - Taller de Música
+    </span>
+    <span class="text-[10px] sm:text-xs text-slate-400">
+      Sad Love on the Moon · Práctica Progresiva 4K y 6K
+    </span>
+  </footer>
+
   <!-- Hidden HTML5 Audio element for user-loaded MP3/WAV/MP4 -->
   <audio id="customAudioEl" preload="auto"></audio>
 
@@ -432,32 +455,32 @@
 
     const LEVEL_INFO = {
       1: {
-        name: 'Nivel 1: Memoria de Dedos (Básico)',
-        desc: 'Notas individuales lentas en orden para memorizar la posición de cada dedo sin mirar el teclado.'
+        name: 'Nivel 1: Memoria Muscular Básica',
+        desc: 'Notas lentas individuales para memorizar S, D, F, J, K, L (o D, F, J, K) sin mirar el teclado.'
       },
       2: {
-        name: 'Nivel 2: Alternancia y Cruces',
-        desc: 'Patrones alternando mano izquierda y derecha, escaleras y cruces rítmicos.'
+        name: 'Nivel 2: Alternancia de Manos',
+        desc: 'Patrones izquierda-derecha constantes para desarrollar coordinación entre ambas manos.'
       },
       3: {
-        name: 'Nivel 3: Notas Largas (Mantener)',
-        desc: 'Práctica dedicada a sostener barras largas hasta el final sin soltarlas antes.'
+        name: 'Nivel 3: Escaleras y Patrones',
+        desc: 'Subidas y bajadas fluidas entre teclas con cruces rítmicos progresivos.'
       },
       4: {
-        name: 'Nivel 4: Acordes y Dobles',
-        desc: 'Presionar 2 teclas simultáneas combinadas con notas simples para coordinar ambas manos.'
+        name: 'Nivel 4: Notas Largas / Sostenidas',
+        desc: 'Mantener presionada una tecla durante toda la barra y soltarla exactamente a tiempo.'
       },
       5: {
-        name: 'Nivel 5: Desafío Mixto Progresivo',
-        desc: 'Mezcla de notas simples, largas y acordes para ganar fluidez antes de la canción real.'
+        name: 'Nivel 5: Acordes y Combinaciones',
+        desc: 'Dos teclas simultáneas combinadas con notas largas para ganar fluidez real.'
       },
       6: {
-        name: 'Nivel 6: Simulador 4K — Sad Love of the Moon (1:15)',
-        desc: '4 carriles (D,F,J,K) a 148 BPM: blancas en extremos, verdes en centro y largas rosadas/moradas.'
+        name: 'Nivel 6: Simulador Real 4K — Sad Love on the Moon (1:15)',
+        desc: '4 carriles (D,F,J,K) a 148 BPM: blancas en D/K, verdes en F/J y largas rosadas encadenadas.'
       },
       7: {
-        name: 'Nivel 7: Réplica Exacta 6K — Sad Love of the Moon',
-        desc: '6 carriles (S,D,F,J,K,L) exactos de tu video: blancas en S,F,J,L, azules en D y K, explosiones fuego.'
+        name: 'Nivel 7: Réplica 6K Extendida — Sad Love on the Moon (0:36)',
+        desc: '6 carriles (S,D,F,J,K,L) a 148 BPM: blancas en S,F,J,L, azules en D/K y clímax extendido hasta 0:36.'
       }
     };
 
@@ -473,69 +496,108 @@
     };
 
     const L7_SECTIONS = {
-      all: { start: 0.0,  end: 26.8, label: 'Secuencia Completa (0:00 – 0:26)' },
-      p1:  { start: 0.0,  end: 13.4, label: 'Parte 1: Intro y escaleras iniciales (0:00 – 0:13)' },
-      p2:  { start: 13.4, end: 20.6, label: 'Parte 2: Cambio de ritmo y notas alternas (0:13 – 0:20)' },
-      p3:  { start: 20.6, end: 26.8, label: 'Parte 3: Tramo del Game Over (S larga + J, K, L)' }
+      all: { start: 0.0,  end: 36.4, label: 'Completa (0:00 – 0:36)' },
+      p1:  { start: 0.0,  end: 10.0, label: 'Parte 1: Intro Melódica (0:00 – 0:10)' },
+      p2:  { start: 10.0, end: 18.0, label: 'Parte 2: Transición y Aceleración (0:10 – 0:18)' },
+      p3:  { start: 18.0, end: 26.2, label: 'Parte 3: Tramo de S Larga + Mano Derecha (0:18 – 0:26)' },
+      p4:  { start: 26.2, end: 36.4, label: 'Parte 4: Nuevo Tramo Extendido — Coro y Clímax Final (0:26 – 0:36)' }
     };
 
-    // Exact 6K EASY sequence transcribed from user's video
+    // Extended 6K sequence (0:00 - 0:36 at 148 BPM) with all 4 sections
     const L7_EXACT_CHART = [
-      // Parte 1: Intro y escaleras iniciales
-      { t: 1.5, lane: 0, dur: 0 }, // S
-      { t: 1.9, lane: 2, dur: 0 }, // F
-      { t: 2.3, lane: 3, dur: 0 }, // J
-      { t: 2.7, lane: 1, dur: 0 }, // D
-      { t: 3.1, lane: 3, dur: 0 }, // J
-      { t: 3.5, lane: 1, dur: 0 }, // D
-      { t: 3.9, lane: 2, dur: 0 }, // F
-      { t: 4.5, lane: 0, dur: 0 }, // S
-      { t: 5.1, lane: 2, dur: 0 }, // F
-      { t: 5.6, lane: 0, dur: 0 }, // S
-      { t: 6.1, lane: 1, dur: 0 }, // D
-      { t: 6.6, lane: 3, dur: 0 }, // J
-      { t: 7.0, lane: 2, dur: 0 }, // F
-      { t: 7.5, lane: 0, dur: 0 }, // S
-      { t: 7.9, lane: 3, dur: 0 }, // J
-      { t: 8.3, lane: 2, dur: 0 }, // F
-      { t: 8.7, lane: 3, dur: 0 }, // J
-      { t: 9.2, lane: 4, dur: 0 }, // K
-      { t: 9.6, lane: 5, dur: 0 }, // L
-      { t: 10.1, lane: 3, dur: 0 }, // J
-      { t: 10.5, lane: 5, dur: 0 }, // L
-      { t: 11.0, lane: 2, dur: 0 }, // F
-      { t: 11.4, lane: 3, dur: 0 }, // J
-      { t: 11.8, lane: 4, dur: 0 }, // K
-      { t: 12.2, lane: 2, dur: 0 }, // F
-      { t: 12.6, lane: 1, dur: 0 }, // D
-      { t: 13.0, lane: 0, dur: 0 }, // S
+      // Parte 1 (0:00 – 0:10): Intro Melódica — notas individuales espaciadas y primeras notas largas en D, F, J, K
+      { t: 1.50, lane: 0, dur: 0 },    // S
+      { t: 1.91, lane: 2, dur: 0 },    // F
+      { t: 2.31, lane: 3, dur: 0 },    // J
+      { t: 2.72, lane: 1, dur: 0 },    // D (Azul)
+      { t: 3.12, lane: 3, dur: 0 },    // J
+      { t: 3.53, lane: 1, dur: 0 },    // D (Azul)
+      { t: 3.93, lane: 2, dur: 0.90 }, // F LARGA
+      { t: 5.05, lane: 0, dur: 0 },    // S
+      { t: 5.46, lane: 2, dur: 0 },    // F
+      { t: 5.86, lane: 4, dur: 0 },    // K (Azul)
+      { t: 6.27, lane: 3, dur: 0 },    // J
+      { t: 6.67, lane: 1, dur: 0.85 }, // D LARGA (Azul)
+      { t: 7.75, lane: 3, dur: 0.85 }, // J LARGA
+      { t: 8.80, lane: 4, dur: 0 },    // K (Azul)
+      { t: 9.25, lane: 5, dur: 0 },    // L
 
-      // Parte 2: Cambio de ritmo y notas alternas + largas
-      { t: 13.6, lane: 3, dur: 0 },   // J
-      { t: 14.2, lane: 4, dur: 1.8 }, // K LARGA
-      { t: 15.8, lane: 3, dur: 0 },   // J
-      { t: 16.2, lane: 2, dur: 0 },   // F
-      { t: 16.6, lane: 0, dur: 1.5 }, // S LARGA
-      { t: 17.7, lane: 4, dur: 0 },   // K
-      { t: 18.1, lane: 3, dur: 0 },   // J
-      { t: 18.5, lane: 2, dur: 0 },   // F
-      { t: 18.9, lane: 0, dur: 1.1 }, // S LARGA
-      { t: 19.5, lane: 4, dur: 1.4 }, // K LARGA
+      // Parte 2 (0:10 – 0:18): Transición y Aceleración — escaleras 6K alternadas con redoble rítmico hacia el coro
+      { t: 10.10, lane: 1, dur: 0 },    // D
+      { t: 10.45, lane: 2, dur: 0 },    // F
+      { t: 10.80, lane: 3, dur: 0 },    // J
+      { t: 11.15, lane: 4, dur: 0 },    // K
+      { t: 11.50, lane: 2, dur: 0 },    // F
+      { t: 11.85, lane: 3, dur: 0 },    // J
+      { t: 12.20, lane: 1, dur: 0 },    // D
+      { t: 12.55, lane: 4, dur: 0 },    // K
+      { t: 12.90, lane: 2, dur: 0 },    // F
+      { t: 13.20, lane: 3, dur: 0 },    // J
+      { t: 13.50, lane: 1, dur: 0 },    // D
+      { t: 13.80, lane: 4, dur: 0 },    // K
+      // Remate de entrada al coro (0:14 - 0:15)
+      { t: 14.10, lane: 2, dur: 0 },    // F
+      { t: 14.10, lane: 3, dur: 0 },    // J (Doble golpe)
+      { t: 14.60, lane: 4, dur: 1.40 }, // K LARGA
+      { t: 16.15, lane: 3, dur: 0 },    // J
+      { t: 16.55, lane: 2, dur: 0 },    // F
+      { t: 16.95, lane: 0, dur: 0.95 }, // S LARGA
 
-      // Parte 3: Tramo del Game Over (S larga + J, K, L)
-      { t: 20.7, lane: 1, dur: 0 },   // D
-      { t: 21.1, lane: 2, dur: 0 },   // F
-      { t: 21.5, lane: 3, dur: 0 },   // J
-      { t: 21.9, lane: 4, dur: 0 },   // K
-      { t: 22.3, lane: 5, dur: 0 },   // L
-      { t: 22.7, lane: 2, dur: 0 },   // F
-      { t: 23.1, lane: 1, dur: 0 },   // D
-      { t: 23.5, lane: 0, dur: 1.8 }, // S LARGA
-      { t: 24.3, lane: 3, dur: 0 },   // J
-      { t: 24.7, lane: 4, dur: 0 },   // K
-      { t: 25.1, lane: 5, dur: 0 },   // L
-      { t: 25.5, lane: 2, dur: 0 },   // F
-      { t: 25.9, lane: 1, dur: 0 }    // D
+      // Parte 3 (0:18 – 0:26): Tramo de S Larga + Mano Derecha (J, K, L) y combinaciones rápidas D, F, J, K
+      { t: 18.10, lane: 4, dur: 0 },    // K
+      { t: 18.50, lane: 3, dur: 0 },    // J
+      { t: 18.90, lane: 2, dur: 0 },    // F
+      { t: 19.30, lane: 0, dur: 1.15 }, // S LARGA
+      { t: 19.90, lane: 4, dur: 1.20 }, // K LARGA
+      { t: 21.15, lane: 1, dur: 0 },    // D
+      { t: 21.55, lane: 2, dur: 0 },    // F
+      { t: 21.95, lane: 3, dur: 0 },    // J
+      { t: 22.35, lane: 4, dur: 0 },    // K
+      { t: 22.75, lane: 5, dur: 0 },    // L
+      { t: 23.15, lane: 2, dur: 0 },    // F
+      { t: 23.50, lane: 0, dur: 1.80 }, // S LARGA sostenida mientras mano derecha ejecuta J, K, L
+      { t: 24.10, lane: 3, dur: 0 },    // J
+      { t: 24.50, lane: 4, dur: 0 },    // K
+      { t: 24.90, lane: 5, dur: 0 },    // L
+      { t: 25.35, lane: 2, dur: 0 },    // F
+      { t: 25.75, lane: 1, dur: 0 },    // D
+
+      // Parte 4 (0:26 – 0:36): Nuevo Tramo Extendido — Coro y Clímax Final
+      // Secuencias continuas de corcheas en los 6 carriles + alternancias S-D-F / J-K-L
+      { t: 26.25, lane: 0, dur: 0 },    // S
+      { t: 26.45, lane: 1, dur: 0 },    // D (corchea)
+      { t: 26.65, lane: 2, dur: 0 },    // F (corchea)
+      { t: 26.85, lane: 3, dur: 0 },    // J (corchea)
+      { t: 27.05, lane: 4, dur: 0 },    // K (corchea)
+      { t: 27.25, lane: 5, dur: 0 },    // L (corchea)
+      // Notas largas encadenadas (1.2s – 1.8s) con toques en la mano contraria
+      { t: 27.65, lane: 1, dur: 1.50 }, // D LARGA (mano izq)
+      { t: 28.15, lane: 3, dur: 0 },    // J (mano der)
+      { t: 28.55, lane: 4, dur: 0 },    // K (mano der)
+      { t: 28.95, lane: 5, dur: 0 },    // L (mano der)
+      { t: 29.35, lane: 4, dur: 1.60 }, // K LARGA (mano der)
+      { t: 29.85, lane: 2, dur: 0 },    // F (mano izq)
+      { t: 30.25, lane: 1, dur: 0 },    // D (mano izq)
+      { t: 30.65, lane: 0, dur: 0 },    // S (mano izq)
+      // Ráfaga S-D-F / J-K-L en corcheas
+      { t: 31.15, lane: 0, dur: 0 },    // S
+      { t: 31.35, lane: 1, dur: 0 },    // D
+      { t: 31.55, lane: 2, dur: 0 },    // F
+      { t: 31.75, lane: 3, dur: 0 },    // J
+      { t: 31.95, lane: 4, dur: 0 },    // K
+      { t: 32.15, lane: 5, dur: 0 },    // L
+      // Sostenida final en S + toques J, K, L
+      { t: 32.55, lane: 0, dur: 1.40 }, // S LARGA
+      { t: 33.05, lane: 3, dur: 0 },    // J
+      { t: 33.45, lane: 4, dur: 0 },    // K
+      { t: 33.85, lane: 5, dur: 0 },    // L
+      // Remate de doble golpe final en 0:34 – 0:36 donde ocurría el Game Over
+      { t: 34.45, lane: 1, dur: 0 },    // D
+      { t: 34.45, lane: 4, dur: 0 },    // K (Acorde Azul)
+      { t: 35.00, lane: 2, dur: 0 },    // F
+      { t: 35.00, lane: 3, dur: 0 },    // J (Acorde Centro)
+      { t: 35.55, lane: 0, dur: 0 },    // S
+      { t: 35.55, lane: 5, dur: 0 }     // L (Doble Golpe Final)
     ];
 
     // =========================================================================
@@ -577,6 +639,7 @@
     let audioCtx = null;
     let masterVolume = 0.65;
     let isMuted = false;
+    let sfxEnabled = true;
     let lastScheduledStep = -1;
 
     // Custom Audio state
@@ -615,12 +678,12 @@
           chipClass: isGreen ? 'bg-emerald-500/20 border-emerald-400/70 text-emerald-200' : 'bg-white/10 border-white/40 text-white'
         };
       } else {
-        // 6K: S(0), F(2), J(3), L(5) = White; D(1) & K(4) = Bright Blue
+        // 6K: S(0), F(2), J(3), L(5) = White; D(1) & K(4) = Bright Blue; Long notes = Bright Pink/Purple
         const isBlue = (laneIdx === 1 || laneIdx === 4);
         return {
           noteColor: isBlue ? '#38bdf8' : '#f8fafc',
           glowColor: isBlue ? '#38bdf8' : '#ffffff',
-          holdStyle: isBlue ? 'blueTranslucent' : 'whiteTranslucent',
+          holdStyle: 'pinkPurple',
           tagText: isBlue ? 'AZUL' : 'BLANCA',
           tagClass: isBlue ? 'bg-sky-400 text-slate-950' : 'bg-slate-200 text-slate-900',
           padClass: isBlue ? 'border-sky-400/80 bg-sky-950/45 text-sky-200' : 'border-slate-500/70 bg-slate-900/75 text-white',
@@ -657,35 +720,37 @@
       customAudioEl.volume = isMuted ? 0 : masterVolume;
     }
 
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      const btn = document.getElementById('sfxBtn');
+      if (sfxEnabled) {
+        btn.className = 'px-2 h-7 rounded-xl bg-sky-900/60 hover:bg-sky-800/70 border border-sky-500/40 text-sky-200 flex items-center justify-center text-[10px] font-bold transition';
+        btn.textContent = '🎹 SFX';
+      } else {
+        btn.className = 'px-2 h-7 rounded-xl bg-slate-800/70 hover:bg-slate-700 border border-slate-700 text-slate-400 flex items-center justify-center text-[10px] font-bold transition line-through';
+        btn.textContent = '🎹 SFX';
+      }
+    }
+
     function getGain() {
       return isMuted ? 0 : masterVolume;
     }
 
-    // 8-bar Eurobeat/J-Pop progression: Am - F - C - G | Dm - Am - E7 - Am
+    // Eurobeat / J-Pop minor chord progression (Am - F - C - G) & melodic lead
     const CHORDS = [
       { root: 110.00, notes: [220.00, 261.63, 329.63] }, // Am
       { root: 87.31,  notes: [174.61, 220.00, 261.63] }, // F
       { root: 130.81, notes: [261.63, 329.63, 392.00] }, // C
-      { root: 98.00,  notes: [196.00, 246.94, 293.66] }, // G
-      { root: 146.83, notes: [293.66, 349.23, 440.00] }, // Dm
-      { root: 110.00, notes: [220.00, 261.63, 329.63] }, // Am
-      { root: 82.41,  notes: [164.81, 207.65, 293.66] }, // E7
-      { root: 110.00, notes: [220.00, 261.63, 329.63] }  // Am
+      { root: 98.00,  notes: [196.00, 246.94, 293.66] }  // G
     ];
-
-    // Melancholic-energetic lead melody (eighth-note steps)
     const LEAD_MELODY = [
-      659.25, 0, 587.33, 523.25, 440.00, 0, 523.25, 587.33,
-      523.25, 0, 440.00, 349.23, 440.00, 0, 523.25, 0,
-      523.25, 587.33, 659.25, 0, 783.99, 659.25, 587.33, 523.25,
-      587.33, 0, 493.88, 392.00, 493.88, 587.33, 659.25, 0,
-      587.33, 0, 659.25, 698.46, 587.33, 0, 523.25, 440.00,
-      523.25, 0, 440.00, 329.63, 440.00, 523.25, 587.33, 0,
-      659.25, 622.25, 659.25, 830.61, 659.25, 0, 587.33, 493.88,
-      440.00, 0, 523.25, 659.25, 880.00, 0, 0, 0
+      440.00, 523.25, 659.25, 0,      587.33, 523.25, 440.00, 392.00,
+      349.23, 440.00, 523.25, 0,      493.88, 440.00, 392.00, 0,
+      523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 0,
+      587.33, 659.25, 587.33, 523.25, 493.88, 392.00, 440.00, 0
     ];
 
-    // Triggered every eighth-note step (2 steps per beat)
+    // Triggered every eighth-note step (2 steps per beat, 148 BPM)
     function playSynthStep(stepIndex) {
       if (hasCustomAudio) return; // Mute synth when custom audio is loaded
       const vol = getGain();
@@ -695,24 +760,26 @@
       const stepDur = (BEAT_SEC / 2) / speedMultiplier;
       const stepInBar = stepIndex % 8;
       const chord = CHORDS[Math.floor(stepIndex / 8) % CHORDS.length];
+      const isIntro = (songTime < 14.0);
+      const isSnareRoll = (songTime >= 13.0 && songTime < 14.0);
 
-      // 1. Eurobeat Kick on every beat (steps 0, 2, 4, 6)
-      if (stepInBar % 2 === 0) {
+      // 1. Four-on-the-floor Eurobeat Kick (stronger in chorus 0:14+)
+      if (stepInBar % 2 === 0 && !isSnareRoll) {
         const osc = audioCtx.createOscillator();
         const g = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(125, now);
-        osc.frequency.exponentialRampToValueAtTime(42, now + 0.085);
-        g.gain.setValueAtTime(0.22 * vol, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.frequency.setValueAtTime(isIntro ? 115 : 138, now);
+        osc.frequency.exponentialRampToValueAtTime(40, now + 0.09);
+        g.gain.setValueAtTime((isIntro ? 0.16 : 0.26) * vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.105);
         osc.connect(g);
         g.connect(audioCtx.destination);
         osc.start(now);
-        osc.stop(now + 0.11);
+        osc.stop(now + 0.115);
       }
 
-      // 2. Snare / Clap on beats 2 & 4 (steps 2, 6)
-      if (stepInBar === 2 || stepInBar === 6) {
+      // 2. Snare Roll (0:13 – 0:14) OR Eurobeat Clap/Snare on beats 2 & 4
+      if (isSnareRoll || (!isIntro && (stepInBar === 2 || stepInBar === 6))) {
         const bufSize = Math.floor(audioCtx.sampleRate * 0.08);
         const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
         const data = buf.getChannelData(0);
@@ -721,9 +788,10 @@
         noise.buffer = buf;
         const filter = audioCtx.createBiquadFilter();
         filter.type = 'highpass';
-        filter.frequency.setValueAtTime(1100, now);
+        filter.frequency.setValueAtTime(isSnareRoll ? 900 : 1200, now);
         const g = audioCtx.createGain();
-        g.gain.setValueAtTime(0.09 * vol, now);
+        const rollBoost = isSnareRoll ? (0.08 + ((songTime - 13.0) * 0.14)) : 0.11;
+        g.gain.setValueAtTime(rollBoost * vol, now);
         g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
         noise.connect(filter);
         filter.connect(g);
@@ -731,76 +799,108 @@
         noise.start(now);
       }
 
-      // 3. Off-beat Hi-Hat (steps 1, 3, 5, 7)
+      // 3. Off-beat Hi-Hat / Cymbal
       if (stepInBar % 2 === 1) {
         const osc = audioCtx.createOscillator();
         const g = audioCtx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(4200, now);
-        g.gain.setValueAtTime(0.025 * vol, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+        osc.frequency.setValueAtTime(isIntro ? 3800 : 4800, now);
+        g.gain.setValueAtTime((isIntro ? 0.022 : 0.038) * vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
         osc.connect(g);
         g.connect(audioCtx.destination);
         osc.start(now);
-        osc.stop(now + 0.035);
+        osc.stop(now + 0.04);
       }
 
-      // 4. Octave Arpeggiated Bass (classic Eurobeat)
-      const bassOsc = audioCtx.createOscillator();
-      const bassFilter = audioCtx.createBiquadFilter();
-      const bassGain = audioCtx.createGain();
-      bassOsc.type = 'sawtooth';
-      const bassFreq = (stepInBar % 2 === 0) ? chord.root : chord.root * 2;
-      bassOsc.frequency.setValueAtTime(bassFreq, now);
-      bassFilter.type = 'lowpass';
-      bassFilter.frequency.setValueAtTime(520, now);
-      bassGain.gain.setValueAtTime(0.11 * vol, now);
-      bassGain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(0.25, stepDur * 0.9));
-      bassOsc.connect(bassFilter);
-      bassFilter.connect(bassGain);
-      bassGain.connect(audioCtx.destination);
-      bassOsc.start(now);
-      bassOsc.stop(now + Math.min(0.28, stepDur * 0.95));
+      // 4. Intro Pad (0:00 – 0:14) vs Eurobeat Octave Bass (0:14+)
+      if (isIntro) {
+        // Minor-key string/synth pad on start of each bar
+        if (stepInBar === 0) {
+          chord.notes.forEach(freq => {
+            const pOsc = audioCtx.createOscillator();
+            const pFilter = audioCtx.createBiquadFilter();
+            const pGain = audioCtx.createGain();
+            pOsc.type = 'sawtooth';
+            pOsc.frequency.setValueAtTime(freq, now);
+            pFilter.type = 'lowpass';
+            pFilter.frequency.setValueAtTime(950, now);
+            pGain.gain.setValueAtTime(0.001, now);
+            pGain.gain.linearRampToValueAtTime(0.036 * vol, now + 0.08);
+            pGain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(1.8, stepDur * 7.5));
+            pOsc.connect(pFilter);
+            pFilter.connect(pGain);
+            pGain.connect(audioCtx.destination);
+            pOsc.start(now);
+            pOsc.stop(now + Math.min(1.9, stepDur * 7.8));
+          });
+        }
+        // Rhythmic intro arpeggio
+        const arpFreq = chord.notes[stepIndex % chord.notes.length] * 2;
+        const aOsc = audioCtx.createOscillator();
+        const aGain = audioCtx.createGain();
+        aOsc.type = 'triangle';
+        aOsc.frequency.setValueAtTime(arpFreq, now);
+        aGain.gain.setValueAtTime(0.045 * vol, now);
+        aGain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(0.22, stepDur * 0.85));
+        aOsc.connect(aGain);
+        aGain.connect(audioCtx.destination);
+        aOsc.start(now);
+        aOsc.stop(now + Math.min(0.25, stepDur * 0.9));
+      } else {
+        // Classic Eurobeat Octave Bass (root on beat, octave on offbeat)
+        const bassOsc = audioCtx.createOscillator();
+        const bassFilter = audioCtx.createBiquadFilter();
+        const bassGain = audioCtx.createGain();
+        bassOsc.type = 'sawtooth';
+        const bassFreq = (stepInBar % 2 === 0) ? chord.root : chord.root * 2;
+        bassOsc.frequency.setValueAtTime(bassFreq, now);
+        bassFilter.type = 'lowpass';
+        bassFilter.frequency.setValueAtTime(640, now);
+        bassGain.gain.setValueAtTime(0.14 * vol, now);
+        bassGain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(0.24, stepDur * 0.9));
+        bassOsc.connect(bassFilter);
+        bassFilter.connect(bassGain);
+        bassGain.connect(audioCtx.destination);
+        bassOsc.start(now);
+        bassOsc.stop(now + Math.min(0.27, stepDur * 0.95));
 
-      // 5. Rhythmic Piano Chords (on steps 0, 3, 6)
-      if (stepInBar === 0 || stepInBar === 3 || stepInBar === 6) {
-        chord.notes.forEach(freq => {
-          const pOsc = audioCtx.createOscillator();
-          const pGain = audioCtx.createGain();
-          pOsc.type = 'triangle';
-          pOsc.frequency.setValueAtTime(freq, now);
-          pGain.gain.setValueAtTime(0.001, now);
-          pGain.gain.linearRampToValueAtTime(0.045 * vol, now + 0.012);
-          pGain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(0.65, stepDur * 2.4));
-          pOsc.connect(pGain);
-          pGain.connect(audioCtx.destination);
-          pOsc.start(now);
-          pOsc.stop(now + Math.min(0.7, stepDur * 2.5));
-        });
-      }
+        // Bright Eurobeat / J-Trance Synth Lead with subtle vibrato
+        const melFreq = LEAD_MELODY[stepIndex % LEAD_MELODY.length];
+        if (melFreq > 0) {
+          const lOsc = audioCtx.createOscillator();
+          const lVib = audioCtx.createOscillator();
+          const lVibGain = audioCtx.createGain();
+          const lFilter = audioCtx.createBiquadFilter();
+          const lGain = audioCtx.createGain();
 
-      // 6. Melodic Lead Synth
-      const melFreq = LEAD_MELODY[stepIndex % LEAD_MELODY.length];
-      if (melFreq > 0) {
-        const lOsc = audioCtx.createOscillator();
-        const lFilter = audioCtx.createBiquadFilter();
-        const lGain = audioCtx.createGain();
-        lOsc.type = 'sawtooth';
-        lOsc.frequency.setValueAtTime(melFreq, now);
-        lFilter.type = 'lowpass';
-        lFilter.frequency.setValueAtTime(2100, now);
-        lGain.gain.setValueAtTime(0.001, now);
-        lGain.gain.linearRampToValueAtTime(0.055 * vol, now + 0.015);
-        lGain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(0.5, stepDur * 1.4));
-        lOsc.connect(lFilter);
-        lFilter.connect(lGain);
-        lGain.connect(audioCtx.destination);
-        lOsc.start(now);
-        lOsc.stop(now + Math.min(0.55, stepDur * 1.5));
+          lOsc.type = (stepIndex % 2 === 0) ? 'sawtooth' : 'square';
+          lOsc.frequency.setValueAtTime(melFreq, now);
+
+          lVib.frequency.setValueAtTime(6.0, now);
+          lVibGain.gain.setValueAtTime(4.5, now);
+          lVib.connect(lVibGain);
+          lVibGain.connect(lOsc.frequency);
+
+          lFilter.type = 'lowpass';
+          lFilter.frequency.setValueAtTime(2600, now);
+          lGain.gain.setValueAtTime(0.001, now);
+          lGain.gain.linearRampToValueAtTime(0.068 * vol, now + 0.015);
+          lGain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(0.48, stepDur * 1.45));
+
+          lOsc.connect(lFilter);
+          lFilter.connect(lGain);
+          lGain.connect(audioCtx.destination);
+          lOsc.start(now);
+          lVib.start(now);
+          lOsc.stop(now + Math.min(0.52, stepDur * 1.5));
+          lVib.stop(now + Math.min(0.52, stepDur * 1.5));
+        }
       }
     }
 
     function playHitSfx(freq) {
+      if (!sfxEnabled) return;
       const vol = getGain();
       if (vol <= 0 || !audioCtx) return;
       try {
@@ -809,7 +909,7 @@
         const g = audioCtx.createGain();
         osc.type = 'sine';
         osc.frequency.setValueAtTime(freq * 2, now);
-        g.gain.setValueAtTime(0.1 * vol, now);
+        g.gain.setValueAtTime(0.11 * vol, now);
         g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
         osc.connect(g);
         g.connect(audioCtx.destination);
@@ -819,6 +919,7 @@
     }
 
     function playMissSfx() {
+      if (!sfxEnabled) return;
       const vol = getGain();
       if (vol <= 0 || !audioCtx) return;
       try {
@@ -1001,21 +1102,21 @@
         seq.forEach(l => { add(l, t, 0); t += 0.95; });
       } else if (currentLevel === 2) {
         const seq = keyMode === 4
-          ? [1, 2, 1, 2, 0, 3, 0, 3, 0, 1, 2, 3, 3, 2, 1, 0, 1, 3, 0, 2]
-          : [2, 3, 2, 3, 1, 4, 1, 4, 0, 5, 0, 5, 0, 1, 2, 3, 4, 5, 4, 2, 3, 1];
-        seq.forEach(l => { add(l, t, 0); t += 0.55; });
+          ? [1, 2, 1, 2, 0, 3, 0, 3, 1, 3, 0, 2, 1, 2, 0, 3, 1, 2, 0, 3]
+          : [2, 3, 2, 3, 1, 4, 1, 4, 0, 5, 0, 5, 2, 4, 1, 3, 0, 5, 1, 4];
+        seq.forEach(l => { add(l, t, 0); t += 0.58; });
       } else if (currentLevel === 3) {
+        const seq = keyMode === 4
+          ? [0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 3, 2, 1, 0, 2, 1, 3, 0]
+          : [0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0, 2, 4, 5, 3, 1, 0, 5];
+        seq.forEach(l => { add(l, t, 0); t += 0.48; });
+      } else if (currentLevel === 4) {
         const seq = keyMode === 4 ? [0, 1, 2, 3, 2, 0, 3, 1] : [0, 1, 2, 3, 4, 5, 0, 4];
         seq.forEach(l => { add(l, t, 1.2); t += 1.9; });
-      } else if (currentLevel === 4) {
-        const pairs = keyMode === 4
-          ? [[1, 2], [0], [0, 3], [2], [1, 2], [3], [0, 2], [1, 3], [0, 3], [1, 2]]
-          : [[2, 3], [0], [1, 4], [5], [0, 5], [2], [1, 3], [2, 4], [0, 3], [1, 4]];
-        pairs.forEach(p => { p.forEach(l => add(l, t, 0)); t += 0.85; });
       } else if (currentLevel === 5) {
         const m = keyMode;
-        add(0, t, 0); t += 0.5;
-        add(m - 1, t, 0); t += 0.5;
+        add(1, t, 0); add(m - 2, t, 0); t += 0.85;
+        add(0, t, 0); add(m - 1, t, 0); t += 0.85;
         add(1, t, 1.1); add(m - 2, t + 0.55, 0); t += 1.6;
         add(0, t, 0); add(m - 1, t, 0); t += 0.8;
         for (let i = 0; i < m; i++) { add(i, t, 0); t += 0.42; }
@@ -1091,7 +1192,9 @@
             </div>
           </div>
           <div class="flex items-center gap-1">
-            ${n.duration > 0 ? '<span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black">MANTENER</span>' : ''}
+            ${n.duration > 0
+              ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black">MANTENER ${n.duration.toFixed(1)}s</span>`
+              : `<span class="px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-200 border border-slate-600/80 text-[9px] font-bold">TOQUE</span>`}
             ${isCurrent ? '<span class="text-amber-300 text-xs font-black">◀</span>' : ''}
           </div>
         `;
@@ -1176,7 +1279,7 @@
     }
 
     function setSpeed(val) {
-      speedMultiplier = Math.max(0.25, Math.min(1.25, parseFloat(val)));
+      speedMultiplier = Math.max(0.30, Math.min(1.20, parseFloat(val)));
       document.getElementById('speedSlider').value = speedMultiplier;
       document.getElementById('speedBadge').textContent = `${speedMultiplier.toFixed(2)}x`;
       if (hasCustomAudio) customAudioEl.playbackRate = speedMultiplier;
@@ -1320,6 +1423,7 @@
       document.getElementById('resultsGrid').classList.add('hidden');
       document.getElementById('recommendationBox').classList.add('hidden');
       document.getElementById('btnRetryOverlay').classList.add('hidden');
+      document.getElementById('btnSpeedUpOverlay').classList.add('hidden');
       document.getElementById('btnNextLevelOverlay').classList.add('hidden');
       document.getElementById('btnPrimaryOverlay').classList.remove('hidden');
 
@@ -1381,6 +1485,12 @@
       }
     }
 
+    function speedUpAndRestart() {
+      const nextSpd = Math.min(1.20, +(speedMultiplier + 0.10).toFixed(2));
+      setSpeed(nextSpd);
+      restartGame();
+    }
+
     function showEndScreen(isGameOver = false) {
       isRunning = false;
       isPaused = false;
@@ -1400,6 +1510,13 @@
 
       document.getElementById('btnPrimaryOverlay').classList.add('hidden');
       document.getElementById('btnRetryOverlay').classList.remove('hidden');
+
+      if (!isGameOver && speedMultiplier < 1.20) {
+        document.getElementById('btnSpeedUpOverlay').classList.remove('hidden');
+      } else {
+        document.getElementById('btnSpeedUpOverlay').classList.add('hidden');
+      }
+
       if (!isGameOver && currentLevel < 7) {
         document.getElementById('btnNextLevelOverlay').classList.remove('hidden');
       } else {
