@@ -183,13 +183,13 @@
         </div>
         <select id="levelSelect" onchange="changeLevel(this.value)"
           class="w-full bg-slate-900/95 border border-sky-500/40 text-slate-100 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-sky-400">
-          <option value="1">Nivel 1: Memoria Muscular Básica</option>
+          <option value="1">Nivel 1: Notas Sencillas Lentas</option>
           <option value="2">Nivel 2: Alternancia de Manos</option>
-          <option value="3">Nivel 3: Escaleras y Patrones</option>
-          <option value="4">Nivel 4: Notas Largas / Sostenidas</option>
-          <option value="5">Nivel 5: Acordes y Combinaciones</option>
+          <option value="3">Nivel 3: Notas Largas Sostenidas</option>
+          <option value="4">Nivel 4: Acordes Dobles</option>
+          <option value="5">Nivel 5: Combinación Progresiva Completa</option>
           <option value="6">Nivel 6: Simulador Real 4K — Sad Love (1:15)</option>
-          <option value="7" selected>★ Nivel 7: Réplica 6K Extendida (0:00 – 0:36)</option>
+          <option value="7" selected>★ Nivel 7: Réplica 6K Extendida (0:00 – 0:55)</option>
         </select>
         <p id="levelDesc" class="text-[10px] text-slate-400 mt-1 leading-snug"></p>
       </div>
@@ -323,6 +323,9 @@
         <!-- Start / Results / Game Over Modal Overlay -->
         <div id="stageOverlay" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center z-10">
           <div id="overlayIcon" class="text-4xl sm:text-5xl mb-1.5">🌙</div>
+          <div id="perfectBadge100" class="hidden mb-1.5 px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-slate-950 text-[11px] font-black tracking-wider shadow-lg shadow-amber-400/40 animate-bounce">
+            🌟 ¡100% PERFECTO — DOMINIO TOTAL! 🌟
+          </div>
           <h2 id="overlayTitle" class="text-lg sm:text-2xl font-black text-white mb-1">
             Entrenador Rhythm Capture
           </h2>
@@ -455,32 +458,32 @@
 
     const LEVEL_INFO = {
       1: {
-        name: 'Nivel 1: Memoria Muscular Básica',
-        desc: 'Notas lentas individuales para memorizar S, D, F, J, K, L (o D, F, J, K) sin mirar el teclado.'
+        name: 'Nivel 1: Notas Sencillas Lentas',
+        desc: 'Memoria muscular básica: notas lentas individuales para memorizar S, D, F, J, K, L (o D, F, J, K) sin mirar el teclado.'
       },
       2: {
         name: 'Nivel 2: Alternancia de Manos',
-        desc: 'Patrones izquierda-derecha constantes para desarrollar coordinación entre ambas manos.'
+        desc: 'Patrones izquierda-derecha constantes para desarrollar coordinación fluida entre ambas manos.'
       },
       3: {
-        name: 'Nivel 3: Escaleras y Patrones',
-        desc: 'Subidas y bajadas fluidas entre teclas con cruces rítmicos progresivos.'
+        name: 'Nivel 3: Notas Largas Sostenidas',
+        desc: 'Mantener presionada una tecla durante toda la barra y soltarla exactamente al terminar.'
       },
       4: {
-        name: 'Nivel 4: Notas Largas / Sostenidas',
-        desc: 'Mantener presionada una tecla durante toda la barra y soltarla exactamente a tiempo.'
+        name: 'Nivel 4: Acordes Dobles',
+        desc: 'Dos teclas simultáneas para sincronizar ambas manos con precisión.'
       },
       5: {
-        name: 'Nivel 5: Acordes y Combinaciones',
-        desc: 'Dos teclas simultáneas combinadas con notas largas para ganar fluidez real.'
+        name: 'Nivel 5: Combinación Progresiva Completa',
+        desc: 'Escaleras, acordes dobles y notas largas combinadas para ganar fluidez real.'
       },
       6: {
         name: 'Nivel 6: Simulador Real 4K — Sad Love on the Moon (1:15)',
-        desc: '4 carriles (D,F,J,K) a 148 BPM: blancas en D/K, verdes en F/J y largas rosadas encadenadas.'
+        desc: '4 carriles (D,F,J,K) a 148 BPM: blancas en D/K, verdes en F/J y largas rosadas/moradas encadenadas.'
       },
       7: {
-        name: 'Nivel 7: Réplica 6K Extendida — Sad Love on the Moon (0:36)',
-        desc: '6 carriles (S,D,F,J,K,L) a 148 BPM: blancas en S,F,J,L, azules en D/K y clímax extendido hasta 0:36.'
+        name: 'Nivel 7: Réplica 6K Extendida — Sad Love on the Moon (0:55)',
+        desc: '6 carriles (S,D,F,J,K,L) a 148 BPM: blancas en S,F,J,L, azules en D/K, largas doradas y 6 partes practicables hasta 0:55.'
       }
     };
 
@@ -496,16 +499,18 @@
     };
 
     const L7_SECTIONS = {
-      all: { start: 0.0,  end: 36.4, label: 'Completa (0:00 – 0:36)' },
-      p1:  { start: 0.0,  end: 10.0, label: 'Parte 1: Intro Melódica (0:00 – 0:10)' },
-      p2:  { start: 10.0, end: 18.0, label: 'Parte 2: Transición y Aceleración (0:10 – 0:18)' },
-      p3:  { start: 18.0, end: 26.2, label: 'Parte 3: Tramo de S Larga + Mano Derecha (0:18 – 0:26)' },
-      p4:  { start: 26.2, end: 36.4, label: 'Parte 4: Nuevo Tramo Extendido — Coro y Clímax Final (0:26 – 0:36)' }
+      all: { start: 0.0,  end: 55.4, label: 'Completa (0:00 – 0:55)' },
+      p1:  { start: 0.0,  end: 11.0, label: 'Parte 1 (0:00 – 0:11): Intro y primeras notas largas' },
+      p2:  { start: 11.0, end: 18.0, label: 'Parte 2 (0:11 – 0:18): Transición y redoble previo al coro' },
+      p3:  { start: 18.0, end: 26.2, label: 'Parte 3 (0:18 – 0:26): Nota larga en S + ráfaga derecha J, K, L' },
+      p4:  { start: 26.2, end: 36.2, label: 'Parte 4 (0:26 – 0:36): Coro y clímax medio con corcheas' },
+      p5:  { start: 36.2, end: 46.0, label: 'Parte 5 (0:36 – 0:46 - NUEVA): Puente melódico + acordes dobles' },
+      p6:  { start: 46.0, end: 55.4, label: 'Parte 6 (0:46 – 0:55 - NUEVA): Tramo del Game Over (L larga + ráfaga)' }
     };
 
-    // Extended 6K sequence (0:00 - 0:36 at 148 BPM) with all 4 sections
+    // Extended 6K sequence (0:00 - 0:55 at 148 BPM) with all 6 sections
     const L7_EXACT_CHART = [
-      // Parte 1 (0:00 – 0:10): Intro Melódica — notas individuales espaciadas y primeras notas largas en D, F, J, K
+      // Parte 1 (0:00 – 0:11): Intro y primeras notas largas
       { t: 1.50, lane: 0, dur: 0 },    // S
       { t: 1.91, lane: 2, dur: 0 },    // F
       { t: 2.31, lane: 3, dur: 0 },    // J
@@ -521,29 +526,28 @@
       { t: 7.75, lane: 3, dur: 0.85 }, // J LARGA
       { t: 8.80, lane: 4, dur: 0 },    // K (Azul)
       { t: 9.25, lane: 5, dur: 0 },    // L
+      { t: 9.85, lane: 2, dur: 0.70 }, // F LARGA
 
-      // Parte 2 (0:10 – 0:18): Transición y Aceleración — escaleras 6K alternadas con redoble rítmico hacia el coro
-      { t: 10.10, lane: 1, dur: 0 },    // D
-      { t: 10.45, lane: 2, dur: 0 },    // F
-      { t: 10.80, lane: 3, dur: 0 },    // J
-      { t: 11.15, lane: 4, dur: 0 },    // K
-      { t: 11.50, lane: 2, dur: 0 },    // F
-      { t: 11.85, lane: 3, dur: 0 },    // J
-      { t: 12.20, lane: 1, dur: 0 },    // D
-      { t: 12.55, lane: 4, dur: 0 },    // K
-      { t: 12.90, lane: 2, dur: 0 },    // F
-      { t: 13.20, lane: 3, dur: 0 },    // J
-      { t: 13.50, lane: 1, dur: 0 },    // D
-      { t: 13.80, lane: 4, dur: 0 },    // K
+      // Parte 2 (0:11 – 0:18): Transición y redoble previo al coro
+      { t: 11.05, lane: 1, dur: 0 },    // D
+      { t: 11.40, lane: 2, dur: 0 },    // F
+      { t: 11.75, lane: 3, dur: 0 },    // J
+      { t: 12.10, lane: 4, dur: 0 },    // K
+      { t: 12.45, lane: 2, dur: 0 },    // F
+      { t: 12.80, lane: 3, dur: 0 },    // J
+      { t: 13.15, lane: 1, dur: 0 },    // D
+      { t: 13.45, lane: 4, dur: 0 },    // K
+      { t: 13.75, lane: 2, dur: 0 },    // F
+      { t: 14.05, lane: 3, dur: 0 },    // J
       // Remate de entrada al coro (0:14 - 0:15)
-      { t: 14.10, lane: 2, dur: 0 },    // F
-      { t: 14.10, lane: 3, dur: 0 },    // J (Doble golpe)
-      { t: 14.60, lane: 4, dur: 1.40 }, // K LARGA
-      { t: 16.15, lane: 3, dur: 0 },    // J
-      { t: 16.55, lane: 2, dur: 0 },    // F
-      { t: 16.95, lane: 0, dur: 0.95 }, // S LARGA
+      { t: 14.35, lane: 2, dur: 0 },    // F
+      { t: 14.35, lane: 3, dur: 0 },    // J (Doble golpe)
+      { t: 14.80, lane: 4, dur: 1.40 }, // K LARGA
+      { t: 16.35, lane: 3, dur: 0 },    // J
+      { t: 16.70, lane: 2, dur: 0 },    // F
+      { t: 17.05, lane: 0, dur: 0.85 }, // S LARGA
 
-      // Parte 3 (0:18 – 0:26): Tramo de S Larga + Mano Derecha (J, K, L) y combinaciones rápidas D, F, J, K
+      // Parte 3 (0:18 – 0:26): Nota larga en S + ráfaga derecha J, K, L
       { t: 18.10, lane: 4, dur: 0 },    // K
       { t: 18.50, lane: 3, dur: 0 },    // J
       { t: 18.90, lane: 2, dur: 0 },    // F
@@ -562,15 +566,13 @@
       { t: 25.35, lane: 2, dur: 0 },    // F
       { t: 25.75, lane: 1, dur: 0 },    // D
 
-      // Parte 4 (0:26 – 0:36): Nuevo Tramo Extendido — Coro y Clímax Final
-      // Secuencias continuas de corcheas en los 6 carriles + alternancias S-D-F / J-K-L
+      // Parte 4 (0:26 – 0:36): Coro y clímax medio con corcheas y notas largas encadenadas
       { t: 26.25, lane: 0, dur: 0 },    // S
       { t: 26.45, lane: 1, dur: 0 },    // D (corchea)
       { t: 26.65, lane: 2, dur: 0 },    // F (corchea)
       { t: 26.85, lane: 3, dur: 0 },    // J (corchea)
       { t: 27.05, lane: 4, dur: 0 },    // K (corchea)
       { t: 27.25, lane: 5, dur: 0 },    // L (corchea)
-      // Notas largas encadenadas (1.2s – 1.8s) con toques en la mano contraria
       { t: 27.65, lane: 1, dur: 1.50 }, // D LARGA (mano izq)
       { t: 28.15, lane: 3, dur: 0 },    // J (mano der)
       { t: 28.55, lane: 4, dur: 0 },    // K (mano der)
@@ -579,25 +581,84 @@
       { t: 29.85, lane: 2, dur: 0 },    // F (mano izq)
       { t: 30.25, lane: 1, dur: 0 },    // D (mano izq)
       { t: 30.65, lane: 0, dur: 0 },    // S (mano izq)
-      // Ráfaga S-D-F / J-K-L en corcheas
       { t: 31.15, lane: 0, dur: 0 },    // S
       { t: 31.35, lane: 1, dur: 0 },    // D
       { t: 31.55, lane: 2, dur: 0 },    // F
       { t: 31.75, lane: 3, dur: 0 },    // J
       { t: 31.95, lane: 4, dur: 0 },    // K
       { t: 32.15, lane: 5, dur: 0 },    // L
-      // Sostenida final en S + toques J, K, L
       { t: 32.55, lane: 0, dur: 1.40 }, // S LARGA
       { t: 33.05, lane: 3, dur: 0 },    // J
       { t: 33.45, lane: 4, dur: 0 },    // K
       { t: 33.85, lane: 5, dur: 0 },    // L
-      // Remate de doble golpe final en 0:34 – 0:36 donde ocurría el Game Over
       { t: 34.45, lane: 1, dur: 0 },    // D
       { t: 34.45, lane: 4, dur: 0 },    // K (Acorde Azul)
-      { t: 35.00, lane: 2, dur: 0 },    // F
-      { t: 35.00, lane: 3, dur: 0 },    // J (Acorde Centro)
-      { t: 35.55, lane: 0, dur: 0 },    // S
-      { t: 35.55, lane: 5, dur: 0 }     // L (Doble Golpe Final)
+      { t: 35.10, lane: 2, dur: 0.80 }, // F LARGA
+
+      // Parte 5 (0:36 – 0:46 - NUEVA): Puente melódico, alternancias rápidas en el centro (D, F, J, K) y acordes dobles (D+J, F+K, S+L)
+      { t: 36.35, lane: 1, dur: 0 },    // D
+      { t: 36.60, lane: 3, dur: 0 },    // J
+      { t: 36.85, lane: 2, dur: 0 },    // F
+      { t: 37.10, lane: 4, dur: 0 },    // K
+      { t: 37.35, lane: 1, dur: 0 },    // D
+      { t: 37.60, lane: 2, dur: 0 },    // F
+      { t: 37.85, lane: 3, dur: 0 },    // J
+      { t: 38.10, lane: 4, dur: 0 },    // K
+      // Acordes dobles melódicos (D+J, F+K, S+L)
+      { t: 38.55, lane: 1, dur: 0 },    // D
+      { t: 38.55, lane: 3, dur: 0 },    // J (Acorde D+J)
+      { t: 39.15, lane: 2, dur: 0 },    // F
+      { t: 39.15, lane: 4, dur: 0 },    // K (Acorde F+K)
+      { t: 39.75, lane: 0, dur: 0 },    // S
+      { t: 39.75, lane: 5, dur: 0 },    // L (Acorde S+L)
+      { t: 40.35, lane: 2, dur: 1.20 }, // F LARGA
+      { t: 40.95, lane: 3, dur: 1.20 }, // J LARGA (encadenada)
+      // Alternancias rápidas en el centro (D, F, J, K)
+      { t: 42.30, lane: 1, dur: 0 },    // D
+      { t: 42.52, lane: 2, dur: 0 },    // F
+      { t: 42.74, lane: 3, dur: 0 },    // J
+      { t: 42.96, lane: 4, dur: 0 },    // K
+      { t: 43.18, lane: 3, dur: 0 },    // J
+      { t: 43.40, lane: 2, dur: 0 },    // F
+      { t: 43.62, lane: 1, dur: 0 },    // D
+      { t: 43.84, lane: 2, dur: 0 },    // F
+      { t: 44.20, lane: 1, dur: 0 },    // D
+      { t: 44.20, lane: 3, dur: 0 },    // J (Acorde D+J)
+      { t: 44.75, lane: 2, dur: 0 },    // F
+      { t: 44.75, lane: 4, dur: 0 },    // K (Acorde F+K)
+      { t: 45.30, lane: 0, dur: 0 },    // S
+      { t: 45.30, lane: 5, dur: 0 },    // L (Acorde S+L)
+
+      // Parte 6 (0:46 – 0:55 - NUEVA): Tramo del Game Over (L larga + F, J, D + ráfaga K-J-F-D + doble golpe final)
+      { t: 46.15, lane: 5, dur: 2.00 }, // L LARGA sostenida (2.0s)
+      { t: 46.65, lane: 2, dur: 0 },    // F (mano izq)
+      { t: 47.05, lane: 3, dur: 0 },    // J (centro)
+      { t: 47.45, lane: 1, dur: 0 },    // D (mano izq)
+      { t: 47.85, lane: 2, dur: 0 },    // F (mano izq)
+      // Segunda sostenida en L + contra-ritmo F, J, D
+      { t: 48.45, lane: 5, dur: 1.80 }, // L LARGA sostenida (1.8s)
+      { t: 48.90, lane: 1, dur: 0 },    // D
+      { t: 49.30, lane: 2, dur: 0 },    // F
+      { t: 49.70, lane: 3, dur: 0 },    // J
+      // Ráfaga alternada rápida K-J-F-D (dos vueltas)
+      { t: 50.45, lane: 4, dur: 0 },    // K
+      { t: 50.65, lane: 3, dur: 0 },    // J
+      { t: 50.85, lane: 2, dur: 0 },    // F
+      { t: 51.05, lane: 1, dur: 0 },    // D
+      { t: 51.25, lane: 4, dur: 0 },    // K
+      { t: 51.45, lane: 3, dur: 0 },    // J
+      { t: 51.65, lane: 2, dur: 0 },    // F
+      { t: 51.85, lane: 1, dur: 0 },    // D
+      // Remate de resistencia y doble golpe final (0:52 – 0:55)
+      { t: 52.25, lane: 0, dur: 1.20 }, // S LARGA
+      { t: 52.65, lane: 4, dur: 0 },    // K
+      { t: 53.05, lane: 3, dur: 0 },    // J
+      { t: 53.65, lane: 1, dur: 0 },    // D
+      { t: 53.65, lane: 4, dur: 0 },    // K (Acorde Azul)
+      { t: 54.20, lane: 2, dur: 0 },    // F
+      { t: 54.20, lane: 3, dur: 0 },    // J (Acorde Centro)
+      { t: 54.75, lane: 0, dur: 0 },    // S
+      { t: 54.75, lane: 5, dur: 0 }     // L (Doble Golpe Final)
     ];
 
     // =========================================================================
@@ -678,12 +739,12 @@
           chipClass: isGreen ? 'bg-emerald-500/20 border-emerald-400/70 text-emerald-200' : 'bg-white/10 border-white/40 text-white'
         };
       } else {
-        // 6K: S(0), F(2), J(3), L(5) = White; D(1) & K(4) = Bright Blue; Long notes = Bright Pink/Purple
+        // 6K: S(0), F(2), J(3), L(5) = White; D(1) & K(4) = Bright Blue; Long notes = Golden/Yellow in Level 7
         const isBlue = (laneIdx === 1 || laneIdx === 4);
         return {
           noteColor: isBlue ? '#38bdf8' : '#f8fafc',
           glowColor: isBlue ? '#38bdf8' : '#ffffff',
-          holdStyle: 'pinkPurple',
+          holdStyle: currentLevel === 7 ? 'goldYellow' : 'pinkPurple',
           tagText: isBlue ? 'AZUL' : 'BLANCA',
           tagClass: isBlue ? 'bg-sky-400 text-slate-950' : 'bg-slate-200 text-slate-900',
           padClass: isBlue ? 'border-sky-400/80 bg-sky-950/45 text-sky-200' : 'border-slate-500/70 bg-slate-900/75 text-white',
@@ -762,15 +823,18 @@
       const chord = CHORDS[Math.floor(stepIndex / 8) % CHORDS.length];
       const isIntro = (songTime < 14.0);
       const isSnareRoll = (songTime >= 13.0 && songTime < 14.0);
+      const isBridge = (songTime >= 36.0 && songTime < 46.0);
+      const isFinalClimax = (songTime >= 46.0);
 
-      // 1. Four-on-the-floor Eurobeat Kick (stronger in chorus 0:14+)
+      // 1. Four-on-the-floor Eurobeat Kick (stronger in chorus 0:14+ and climax 0:46+)
       if (stepInBar % 2 === 0 && !isSnareRoll) {
         const osc = audioCtx.createOscillator();
         const g = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(isIntro ? 115 : 138, now);
+        osc.frequency.setValueAtTime(isIntro ? 115 : (isFinalClimax ? 148 : 138), now);
         osc.frequency.exponentialRampToValueAtTime(40, now + 0.09);
-        g.gain.setValueAtTime((isIntro ? 0.16 : 0.26) * vol, now);
+        const kickVol = isIntro ? 0.16 : (isBridge ? 0.20 : (isFinalClimax ? 0.29 : 0.26));
+        g.gain.setValueAtTime(kickVol * vol, now);
         g.gain.exponentialRampToValueAtTime(0.001, now + 0.105);
         osc.connect(g);
         g.connect(audioCtx.destination);
@@ -778,8 +842,9 @@
         osc.stop(now + 0.115);
       }
 
-      // 2. Snare Roll (0:13 – 0:14) OR Eurobeat Clap/Snare on beats 2 & 4
-      if (isSnareRoll || (!isIntro && (stepInBar === 2 || stepInBar === 6))) {
+      // 2. Snare Roll (0:13 – 0:14 & 0:45 – 0:46) OR Eurobeat Clap/Snare on beats 2 & 4
+      const isBridgeRoll = (songTime >= 45.0 && songTime < 46.0);
+      if (isSnareRoll || isBridgeRoll || (!isIntro && (stepInBar === 2 || stepInBar === 6))) {
         const bufSize = Math.floor(audioCtx.sampleRate * 0.08);
         const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
         const data = buf.getChannelData(0);
@@ -788,9 +853,11 @@
         noise.buffer = buf;
         const filter = audioCtx.createBiquadFilter();
         filter.type = 'highpass';
-        filter.frequency.setValueAtTime(isSnareRoll ? 900 : 1200, now);
+        filter.frequency.setValueAtTime((isSnareRoll || isBridgeRoll) ? 900 : 1200, now);
         const g = audioCtx.createGain();
-        const rollBoost = isSnareRoll ? (0.08 + ((songTime - 13.0) * 0.14)) : 0.11;
+        const rollBoost = isSnareRoll
+          ? (0.08 + ((songTime - 13.0) * 0.14))
+          : (isBridgeRoll ? (0.09 + ((songTime - 45.0) * 0.15)) : (isFinalClimax ? 0.13 : 0.11));
         g.gain.setValueAtTime(rollBoost * vol, now);
         g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
         noise.connect(filter);
@@ -874,18 +941,18 @@
           const lFilter = audioCtx.createBiquadFilter();
           const lGain = audioCtx.createGain();
 
-          lOsc.type = (stepIndex % 2 === 0) ? 'sawtooth' : 'square';
-          lOsc.frequency.setValueAtTime(melFreq, now);
+          lOsc.type = isBridge ? 'triangle' : ((stepIndex % 2 === 0) ? 'sawtooth' : 'square');
+          lOsc.frequency.setValueAtTime(isFinalClimax ? melFreq * 1.0 : (isBridge ? melFreq * 0.5 : melFreq), now);
 
           lVib.frequency.setValueAtTime(6.0, now);
-          lVibGain.gain.setValueAtTime(4.5, now);
+          lVibGain.gain.setValueAtTime(isFinalClimax ? 5.5 : 4.5, now);
           lVib.connect(lVibGain);
           lVibGain.connect(lOsc.frequency);
 
           lFilter.type = 'lowpass';
-          lFilter.frequency.setValueAtTime(2600, now);
+          lFilter.frequency.setValueAtTime(isBridge ? 1800 : (isFinalClimax ? 3200 : 2600), now);
           lGain.gain.setValueAtTime(0.001, now);
-          lGain.gain.linearRampToValueAtTime(0.068 * vol, now + 0.015);
+          lGain.gain.linearRampToValueAtTime((isFinalClimax ? 0.078 : 0.068) * vol, now + 0.015);
           lGain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(0.48, stepDur * 1.45));
 
           lOsc.connect(lFilter);
@@ -1106,14 +1173,18 @@
           : [2, 3, 2, 3, 1, 4, 1, 4, 0, 5, 0, 5, 2, 4, 1, 3, 0, 5, 1, 4];
         seq.forEach(l => { add(l, t, 0); t += 0.58; });
       } else if (currentLevel === 3) {
-        const seq = keyMode === 4
-          ? [0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 3, 2, 1, 0, 2, 1, 3, 0]
-          : [0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0, 2, 4, 5, 3, 1, 0, 5];
-        seq.forEach(l => { add(l, t, 0); t += 0.48; });
-      } else if (currentLevel === 4) {
+        // Nivel 3: Notas Largas Sostenidas
         const seq = keyMode === 4 ? [0, 1, 2, 3, 2, 0, 3, 1] : [0, 1, 2, 3, 4, 5, 0, 4];
         seq.forEach(l => { add(l, t, 1.2); t += 1.9; });
+      } else if (currentLevel === 4) {
+        // Nivel 4: Acordes Dobles
+        const m = keyMode;
+        const pairs = m === 4
+          ? [[1, 2], [0, 3], [1, 2], [0, 2], [1, 3], [0, 3], [1, 2], [0, 3]]
+          : [[2, 3], [1, 4], [0, 5], [1, 3], [2, 4], [0, 5], [1, 4], [2, 3]];
+        pairs.forEach(p => { add(p[0], t, 0); add(p[1], t, 0); t += 0.85; });
       } else if (currentLevel === 5) {
+        // Nivel 5: Combinación Progresiva Completa
         const m = keyMode;
         add(1, t, 0); add(m - 2, t, 0); t += 0.85;
         add(0, t, 0); add(m - 1, t, 0); t += 0.85;
@@ -1420,6 +1491,7 @@
       updateStartButton();
 
       const overlay = document.getElementById('stageOverlay');
+      document.getElementById('perfectBadge100').classList.add('hidden');
       document.getElementById('resultsGrid').classList.add('hidden');
       document.getElementById('recommendationBox').classList.add('hidden');
       document.getElementById('btnRetryOverlay').classList.add('hidden');
@@ -1480,6 +1552,16 @@
     }
 
     function goToNextLevel() {
+      if ((currentLevel === 6 || currentLevel === 7) && currentSection !== 'all') {
+        const keys = Object.keys(currentLevel === 6 ? L6_SECTIONS : L7_SECTIONS).filter(k => k !== 'all');
+        const idx = keys.indexOf(currentSection);
+        if (idx !== -1 && idx < keys.length - 1) {
+          currentSection = keys[idx + 1];
+          document.getElementById('sectionSelect').value = currentSection;
+          restartGame();
+          return;
+        }
+      }
       if (currentLevel < 7) {
         changeLevel(currentLevel + 1);
       }
@@ -1511,10 +1593,30 @@
       document.getElementById('btnPrimaryOverlay').classList.add('hidden');
       document.getElementById('btnRetryOverlay').classList.remove('hidden');
 
+      if (!isGameOver && acc === 100 && totalHits > 0) {
+        document.getElementById('perfectBadge100').classList.remove('hidden');
+      } else {
+        document.getElementById('perfectBadge100').classList.add('hidden');
+      }
+
       if (!isGameOver && speedMultiplier < 1.20) {
         document.getElementById('btnSpeedUpOverlay').classList.remove('hidden');
       } else {
         document.getElementById('btnSpeedUpOverlay').classList.add('hidden');
+      }
+
+      const nextBtn = document.getElementById('btnNextLevelOverlay');
+      let hasNextPart = false;
+      if ((currentLevel === 6 || currentLevel === 7) && currentSection !== 'all') {
+        const keys = Object.keys(currentLevel === 6 ? L6_SECTIONS : L7_SECTIONS).filter(k => k !== 'all');
+        hasNextPart = keys.indexOf(currentSection) < keys.length - 1;
+      }
+
+      if (!isGameOver && (hasNextPart || currentLevel < 7)) {
+        nextBtn.textContent = hasNextPart ? 'Siguiente Parte ➔' : 'Siguiente Nivel ➔';
+        nextBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.add('hidden');
       }
 
       if (!isGameOver && currentLevel < 7) {
@@ -1688,7 +1790,11 @@
     // Keyboard shortcuts
     window.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-      if (e.code === 'Space') { e.preventDefault(); startGame(); return; }
+      if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+        e.preventDefault();
+        if (e.code === 'Space') startGame();
+        return;
+      }
       if (e.key.toLowerCase() === 'r') { e.preventDefault(); restartGame(); return; }
       handleKeyPress(e.key);
     });
@@ -1967,19 +2073,19 @@
             if (note.holding) {
               ctx.shadowColor = '#f97316';
               ctx.shadowBlur = 18;
-              tailGrad.addColorStop(0, vis.holdStyle === 'pinkPurple' ? '#ec4899' : vis.noteColor);
+              tailGrad.addColorStop(0, vis.holdStyle === 'pinkPurple' ? '#ec4899' : '#f59e0b');
               tailGrad.addColorStop(0.75, '#fb923c');
               tailGrad.addColorStop(1, '#fef08a');
+            } else if (vis.holdStyle === 'goldYellow') {
+              ctx.shadowColor = '#facc15';
+              ctx.shadowBlur = 14;
+              tailGrad.addColorStop(0, 'rgba(245, 158, 11, 0.80)');
+              tailGrad.addColorStop(1, 'rgba(250, 204, 21, 0.96)');
             } else if (vis.holdStyle === 'pinkPurple') {
               ctx.shadowColor = '#ec4899';
               ctx.shadowBlur = 12;
               tailGrad.addColorStop(0, 'rgba(168, 85, 247, 0.78)');
               tailGrad.addColorStop(1, 'rgba(236, 72, 153, 0.94)');
-            } else if (vis.holdStyle === 'blueTranslucent') {
-              ctx.shadowColor = '#38bdf8';
-              ctx.shadowBlur = 12;
-              tailGrad.addColorStop(0, 'rgba(56, 189, 248, 0.65)');
-              tailGrad.addColorStop(1, 'rgba(125, 211, 252, 0.92)');
             } else {
               ctx.shadowColor = '#ffffff';
               ctx.shadowBlur = 10;
