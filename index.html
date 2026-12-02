@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrenador Ultra Lento - Rhythm Capture</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #181c36 0%, #0b0d19 60%, #06070f 100%);
+      color: #f1f5f9;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism panels */
+    .glass-panel {
+      background: rgba(18, 22, 41, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Game canvas container */
+    .stage-container {
+      position: relative;
+      background: linear-gradient(180deg, rgba(10, 12, 26, 0.96) 0%, rgba(16, 20, 42, 0.98) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      box-shadow: 0 0 40px rgba(79, 70, 229, 0.18), inset 0 0 30px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Finger guide keys */
+    .key-pad {
+      transition: transform 0.06s ease, box-shadow 0.08s ease, background-color 0.08s ease, border-color 0.08s ease;
+    }
+
+    .key-pad.active {
+      transform: translateY(3px) scale(0.97);
+    }
+
+    .key-pad.waiting-hint {
+      animation: pulseHint 0.8s infinite alternate;
+    }
+
+    @keyframes pulseHint {
+      0% {
+        box-shadow: 0 0 10px rgba(250, 204, 21, 0.5), inset 0 0 10px rgba(250, 204, 21, 0.3);
+        border-color: #facc15;
+      }
+      100% {
+        box-shadow: 0 0 26px rgba(250, 204, 21, 0.95), inset 0 0 18px rgba(250, 204, 21, 0.5);
+        border-color: #fef08a;
+      }
+    }
+
+    /* Feedback pop animation */
+    @keyframes feedbackPop {
+      0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0; }
+      25% { transform: translate(-50%, -60%) scale(1.12); opacity: 1; }
+      100% { transform: translate(-50%, -85%) scale(1); opacity: 0; }
+    }
+
+    .feedback-anim {
+      animation: feedbackPop 0.65s ease-out forwards;
+    }
+
+    /* Toggle switch */
+    .toggle-checkbox:checked {
+      right: 0;
+      border-color: #10b981;
+    }
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #10b981;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0d19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-between p-3 sm:p-5">
+
+  <!-- Header -->
+  <header class="w-full max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-3 mb-4">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/30 text-xl font-extrabold">
+        🎹
+      </div>
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-indigo-200 to-cyan-200 bg-clip-text text-transparent">
+          Entrenador Ultra Lento - Rhythm Capture
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Domina tus dedos (<span class="text-indigo-300 font-semibold">S D F · J K L</span>) sin estrés antes de jugar la canción real
+        </p>
+      </div>
+    </div>
+
+    <!-- Live Score & Combo Pill -->
+    <div class="glass-panel rounded-2xl px-4 py-2 flex items-center gap-5">
+      <div class="text-center">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Combo</div>
+        <div id="comboDisplay" class="text-2xl font-extrabold text-cyan-400 leading-none">0</div>
+      </div>
+      <div class="h-7 w-px bg-slate-700/70"></div>
+      <div class="text-center">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Precisión</div>
+        <div id="accuracyDisplay" class="text-lg font-bold text-emerald-400 leading-none">100%</div>
+      </div>
+      <div class="h-7 w-px bg-slate-700/70"></div>
+      <div class="text-center">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Progreso</div>
+        <div id="progressDisplay" class="text-lg font-bold text-indigo-300 leading-none">0%</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 items-start">
+
+    <!-- Left Controls Panel -->
+    <aside class="lg:col-span-4 glass-panel rounded-3xl p-4 sm:p-5 flex flex-col gap-4">
+
+      <!-- Mode Selector: 4K vs 6K -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+          1. Modo de Teclas
+        </label>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn4K" onclick="setKeyMode(4)"
+            class="py-2.5 px-3 rounded-xl font-semibold text-sm border transition-all bg-indigo-600 border-indigo-400 text-white shadow-lg shadow-indigo-600/30">
+            4 Teclas <span class="block text-[11px] font-normal opacity-80">D · F · J · K</span>
+          </button>
+          <button id="btn6K" onclick="setKeyMode(6)"
+            class="py-2.5 px-3 rounded-xl font-semibold text-sm border transition-all bg-slate-800/70 border-slate-700 text-slate-300 hover:bg-slate-800">
+            6 Teclas <span class="block text-[11px] font-normal opacity-80">S · D · F · J · K · L</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Practice Pattern Selector -->
+      <div>
+        <label for="patternSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+          2. Patrón de Práctica Progresivo
+        </label>
+        <select id="patternSelect" onchange="changePattern(this.value)"
+          class="w-full bg-slate-900/90 border border-slate-700 text-slate-100 text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500">
+          <option value="single">Nivel 1: Notas individuales (Memoria de dedos)</option>
+          <option value="alternate">Nivel 2: Notas alternas (Izquierda / Derecha)</option>
+          <option value="holds">Nivel 3: Notas largas (Mantener presionado)</option>
+          <option value="chords">Nivel 4: Acordes dobles sencillos (2 teclas)</option>
+          <option value="melody">Nivel 5: Melodía completa (Práctica Mixta)</option>
+        </select>
+        <p id="patternDesc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+          Una nota a la vez con pausas amplias para ubicar cada dedo sin mirar el teclado.
+        </p>
+      </div>
+
+      <!-- Speed Selector -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <label class="text-xs font-bold uppercase tracking-wider text-slate-400">
+            3. Velocidad Ultra Lenta
+          </label>
+          <span id="speedBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+            0.4x (Muy lento)
+          </span>
+        </div>
+        <div class="grid grid-cols-5 gap-1.5">
+          <button onclick="setSpeed(0.25)" data-speed="0.25" class="speed-btn py-2 rounded-xl text-xs font-bold border bg-slate-800/70 border-slate-700 text-slate-300 hover:bg-slate-700">0.25x</button>
+          <button onclick="setSpeed(0.4)" data-speed="0.4" class="speed-btn py-2 rounded-xl text-xs font-bold border bg-cyan-600 border-cyan-400 text-white shadow-md shadow-cyan-600/30">0.4x</button>
+          <button onclick="setSpeed(0.6)" data-speed="0.6" class="speed-btn py-2 rounded-xl text-xs font-bold border bg-slate-800/70 border-slate-700 text-slate-300 hover:bg-slate-700">0.6x</button>
+          <button onclick="setSpeed(0.8)" data-speed="0.8" class="speed-btn py-2 rounded-xl text-xs font-bold border bg-slate-800/70 border-slate-700 text-slate-300 hover:bg-slate-700">0.8x</button>
+          <button onclick="setSpeed(1.0)" data-speed="1.0" class="speed-btn py-2 rounded-xl text-xs font-bold border bg-slate-800/70 border-slate-700 text-slate-300 hover:bg-slate-700">1.0x</button>
+        </div>
+      </div>
+
+      <!-- Wait Mode Toggle -->
+      <div class="p-3.5 rounded-2xl bg-emerald-950/35 border border-emerald-500/30">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-bold text-emerald-300 flex items-center gap-1.5">
+              <span>🛡️</span> Modo Espera (Sin estrés)
+            </div>
+            <p class="text-xs text-slate-300/80 mt-0.5 leading-snug">
+              Congela la nota en la línea hasta que presiones la tecla correcta.
+            </p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input type="checkbox" id="waitModeToggle" checked onchange="toggleWaitMode(this.checked)" class="sr-only peer">
+            <div class="w-12 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="grid grid-cols-3 gap-2 pt-1">
+        <button id="btnStart" onclick="startGame()"
+          class="col-span-2 py-3 px-4 rounded-2xl font-bold text-sm bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-white shadow-lg shadow-indigo-500/30 transition-all active:scale-95 flex items-center justify-center gap-2">
+          <span>▶</span> Iniciar Práctica
+        </button>
+        <button id="btnRestart" onclick="restartGame()"
+          class="py-3 px-3 rounded-2xl font-bold text-sm bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 transition-all active:scale-95">
+          ↺ Reiniciar
+        </button>
+      </div>
+
+      <!-- Quick Tip -->
+      <div class="text-xs text-slate-400 bg-slate-900/60 rounded-2xl p-3 border border-slate-800 leading-relaxed">
+        <strong class="text-indigo-300">Tip de teclado:</strong> Siente las rayitas en relieve de las teclas <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-200 font-mono">F</kbd> y <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-200 font-mono">J</kbd> con tus dedos índices. Así nunca tendrás que mirar hacia abajo.
+      </div>
+    </aside>
+
+    <!-- Right Game Stage -->
+    <section class="lg:col-span-8 flex flex-col gap-3 w-full">
+
+      <!-- Canvas Stage -->
+      <div class="stage-container rounded-3xl w-full h-[390px] sm:h-[440px] relative">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Waiting Status Banner -->
+        <div id="waitBanner" class="hidden absolute top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-200 text-xs sm:text-sm font-bold backdrop-blur-md shadow-lg whitespace-nowrap">
+          ⏸ Esperando tecla: <span id="waitKeyText" class="text-amber-300 underline ml-1">F</span>
+        </div>
+
+        <!-- Feedback Floating Text -->
+        <div id="feedbackContainer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+
+        <!-- Start / Complete Overlay -->
+        <div id="stageOverlay" class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center transition-opacity">
+          <div id="overlayIcon" class="text-5xl mb-3">🎯</div>
+          <h2 id="overlayTitle" class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+            ¿Listo para entrenar?
+          </h2>
+          <p id="overlaySubtitle" class="text-sm text-slate-300 max-w-md mb-5 leading-relaxed">
+            Coloca tus dedos sobre el teclado y presiona <strong>Iniciar Práctica</strong>. El Modo Espera está activado para que aprendas sin presión.
+          </p>
+          <button onclick="startGame()"
+            class="px-7 py-3 rounded-2xl font-bold text-sm bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-white shadow-xl shadow-indigo-500/30 transition-transform active:scale-95">
+            ▶ Comenzar Ahora
+          </button>
+        </div>
+      </div>
+
+      <!-- Visual Finger Guide (Interactive Pads) -->
+      <div id="fingerGuide" class="grid gap-2 w-full">
+        <!-- Populated dynamically for 4K or 6K -->
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION & LANE DEFINITIONS
+    // =========================================================================
+    const ALL_LANES = [
+      { key: 's', label: 'S', finger: 'Anular Izq', color: '#f43f5e', glow: 'rgba(244, 63, 94, 0.7)', freq: 220.00 }, // A3
+      { key: 'd', label: 'D', finger: 'Medio Izq',  color: '#38bdf8', glow: 'rgba(56, 189, 248, 0.7)', freq: 261.63 }, // C4
+      { key: 'f', label: 'F', finger: 'Índice Izq', color: '#a855f7', glow: 'rgba(168, 85, 247, 0.7)', freq: 293.66 }, // D4
+      { key: 'j', label: 'J', finger: 'Índice Der', color: '#a855f7', glow: 'rgba(168, 85, 247, 0.7)', freq: 329.63 }, // E4
+      { key: 'k', label: 'K', finger: 'Medio Der',  color: '#38bdf8', glow: 'rgba(56, 189, 248, 0.7)', freq: 392.00 }, // G4
+      { key: 'l', label: 'L', finger: 'Anular Der', color: '#f43f5e', glow: 'rgba(244, 63, 94, 0.7)', freq: 440.00 }  // A4
+    ];
+
+    const SPEED_LABELS = {
+      0.25: '0.25x (Ultra lento)',
+      0.4:  '0.4x (Muy lento)',
+      0.6:  '0.6x (Lento)',
+      0.8:  '0.8x (Medio)',
+      1.0:  '1.0x (Normal)'
+    };
+
+    const PATTERN_INFO = {
+      single: 'Una nota a la vez con pausas amplias para ubicar cada dedo sin mirar el teclado.',
+      alternate: 'Alterna entre mano izquierda y mano derecha para ganar coordinación y fluidez.',
+      holds: 'Mantén presionada la tecla durante toda la barra luminosa y suéltala al final.',
+      chords: 'Presiona dos teclas al mismo tiempo (acordes simétricos sencillos).',
+      melody: 'Secuencia musical melancólica que combina notas sueltas, alternas, largas y acordes.'
+    };
+
+    // =========================================================================
+    // 2. GAME STATE
+    // =========================================================================
+    let keyMode = 4; // 4 or 6
+    let activeLanes = [];
+    let speedMultiplier = 0.4;
+    let waitMode = true;
+    let currentPattern = 'single';
+
+    let isRunning = false;
+    let isPaused = false;
+    let isWaitingForInput = false;
+    let waitingNotes = [];
+
+    let songTime = 0;       // Current virtual time in seconds
+    let lastTimestamp = 0;
+    let notes = [];         // Array of note objects
+    let totalNotes = 0;
+    let hitCount = 0;
+    let missCount = 0;
+    let combo = 0;
+    let maxCombo = 0;
+
+    // Track pressed keys
+    const pressedKeys = new Set();
+
+    // Hit windows (generous for beginners)
+    const PERFECT_WINDOW = 0.14;
+    const GOOD_WINDOW = 0.28;
+    const MISS_WINDOW = 0.34;
+    const BASE_SCROLL_TIME = 1.8; // Seconds from top to hit line at 1.0x
+
+    // Canvas setup
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    let canvasW = 0;
+    let canvasH = 0;
+    let hitLineY = 0;
+
+    // =========================================================================
+    // 3. WEB AUDIO API (SOFT SYNTHESIZED PIANO)
+    // =========================================================================
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playPianoNote(freq, duration = 0.45) {
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        const dur = Math.max(0.35, duration + 0.25);
+
+        // Fundamental + soft harmonic for warm electric piano tone
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1400, now);
+        filter.frequency.exponentialRampToValueAtTime(450, now + dur);
+
+        gainNode.gain.setValueAtTime(0.001, now);
+        gainNode.gain.linearRampToValueAtTime(0.22, now + 0.018);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        const osc2Gain = audioCtx.createGain();
+        osc2Gain.gain.setValueAtTime(0.08, now);
+
+        osc1.connect(filter);
+        osc2.connect(osc2Gain);
+        osc2Gain.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + dur + 0.05);
+        osc2.stop(now + dur + 0.05);
+      } catch (e) {
+        // Ignore audio errors if browser restricts autoplay
+      }
+    }
+
+    function playMissSound() {
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(110, now);
+        osc.frequency.linearRampToValueAtTime(80, now + 0.14);
+
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. PATTERN GENERATOR (MUSICAL & PROGRESSIVE)
+    // =========================================================================
+    function generateNotes(pattern, mode) {
+      const list = [];
+      const laneCount = mode; // 4 or 6
+      let t = 1.2; // Start lead-in time
+
+      const addNote = (laneIdx, time, duration = 0) => {
+        list.push({
+          id: Math.random().toString(36).slice(2),
+          lane: laneIdx,
+          time: time,
+          duration: duration,
+          hit: false,
+          holding: false,
+          completed: false,
+          missed: false
+        });
+      };
+
+      if (pattern === 'single') {
+        // Ascending and descending single notes
+        const seq = mode === 4
+          ? [0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 3, 2, 1, 0, 1, 2]
+          : [0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0, 2, 3, 5, 4, 1];
+        seq.forEach(lane => {
+          addNote(lane, t, 0);
+          t += 0.9;
+        });
+      } else if (pattern === 'alternate') {
+        // Left hand vs Right hand alternation
+        const seq = mode === 4
+          ? [1, 2, 1, 2, 0, 3, 0, 3, 1, 3, 0, 2, 1, 2, 0, 3, 1, 2]
+          : [2, 3, 2, 3, 1, 4, 1, 4, 0, 5, 0, 5, 2, 4, 1, 3, 0, 4, 1, 5];
+        seq.forEach(lane => {
+          addNote(lane, t, 0);
+          t += 0.65;
+        });
+      } else if (pattern === 'holds') {
+        // Long hold notes
+        const seq = mode === 4
+          ? [0, 2, 1, 3, 2, 0, 3, 1]
+          : [0, 3, 1, 4, 2, 5, 3, 0];
+        seq.forEach(lane => {
+          addNote(lane, t, 0.95);
+          t += 1.65;
+        });
+      } else if (pattern === 'chords') {
+        // Simple double chords
+        const pairs = mode === 4
+          ? [[1, 2], [0, 3], [1, 2], [0, 2], [1, 3], [0, 3], [1, 2], [0, 3]]
+          : [[2, 3], [1, 4], [0, 5], [1, 4], [2, 3], [0, 3], [2, 5], [1, 4], [0, 5]];
+        pairs.forEach(pair => {
+          addNote(pair[0], t, 0);
+          addNote(pair[1], t, 0);
+          t += 1.1;
+        });
+      } else {
+        // Melody (Mixed practice inspired by a gentle melancholic ballad)
+        if (mode === 4) {
+          const events = [
+            { l: [0], d: 0.6, step: 0.9 },
+            { l: [1], d: 0, step: 0.55 },
+            { l: [2], d: 0, step: 0.55 },
+            { l: [3], d: 0.7, step: 1.1 },
+            { l: [2], d: 0, step: 0.55 },
+            { l: [1], d: 0, step: 0.55 },
+            { l: [1, 2], d: 0, step: 0.9 },
+            { l: [0], d: 0, step: 0.55 },
+            { l: [2], d: 0, step: 0.55 },
+            { l: [3], d: 0.8, step: 1.2 },
+            { l: [0, 3], d: 0, step: 0.95 },
+            { l: [1], d: 0, step: 0.5 },
+            { l: [2], d: 0, step: 0.5 },
+            { l: [0, 3], d: 0.9, step: 1.4 }
+          ];
+          events.forEach(ev => {
+            ev.l.forEach(lane => addNote(lane, t, ev.d));
+            t += ev.step;
+          });
+        } else {
+          const events = [
+            { l: [0], d: 0.6, step: 0.9 },
+            { l: [2], d: 0, step: 0.55 },
+            { l: [3], d: 0, step: 0.55 },
+            { l: [5], d: 0.7, step: 1.1 },
+            { l: [4], d: 0, step: 0.55 },
+            { l: [3], d: 0, step: 0.55 },
+            { l: [2, 3], d: 0, step: 0.9 },
+            { l: [1], d: 0, step: 0.55 },
+            { l: [4], d: 0, step: 0.55 },
+            { l: [5], d: 0.8, step: 1.2 },
+            { l: [1, 4], d: 0, step: 0.95 },
+            { l: [2], d: 0, step: 0.5 },
+            { l: [3], d: 0, step: 0.5 },
+            { l: [0, 5], d: 0.9, step: 1.4 }
+          ];
+          events.forEach(ev => {
+            ev.l.forEach(lane => addNote(lane, t, ev.d));
+            t += ev.step;
+          });
+        }
+      }
+
+      return list;
+    }
+
+    // =========================================================================
+    // 5. UI BUILDERS & CONTROLS
+    // =========================================================================
+    function updateActiveLanes() {
+      activeLanes = keyMode === 4 ? ALL_LANES.slice(1, 5) : ALL_LANES.slice(0, 6);
+      renderFingerGuide();
+    }
+
+    function renderFingerGuide() {
+      const container = document.getElementById('fingerGuide');
+      container.className = `grid gap-2 w-full ${keyMode === 4 ? 'grid-cols-4' : 'grid-cols-6'}`;
+      container.innerHTML = '';
+
+      activeLanes.forEach((lane, idx) => {
+        const pad = document.createElement('button');
+        pad.id = `pad-${idx}`;
+        pad.type = 'button';
+        pad.className = 'key-pad glass-panel rounded-2xl py-2.5 px-1.5 flex flex-col items-center justify-center border-2 border-slate-700/80 cursor-pointer focus:outline-none';
+        pad.style.borderBottomColor = lane.color;
+        pad.innerHTML = `
+          <span class="text-lg sm:text-2xl font-extrabold text-white leading-none mb-1">${lane.label}</span>
+          <span class="text-[10px] sm:text-xs font-medium text-slate-300 text-center leading-tight">${lane.finger}</span>
+        `;
+
+        // Touch & Mouse support
+        pad.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          handleKeyPress(lane.key);
+        });
+        pad.addEventListener('pointerup', (e) => {
+          e.preventDefault();
+          handleKeyRelease(lane.key);
+        });
+        pad.addEventListener('pointerleave', () => {
+          if (pressedKeys.has(lane.key)) handleKeyRelease(lane.key);
+        });
+
+        container.appendChild(pad);
+      });
+    }
+
+    function setKeyMode(mode) {
+      keyMode = mode;
+      const btn4 = document.getElementById('btn4K');
+      const btn6 = document.getElementById('btn6K');
+      if (mode === 4) {
+        btn4.className = 'py-2.5 px-3 rounded-xl font-semibold text-sm border transition-all bg-indigo-600 border-indigo-400 text-white shadow-lg shadow-indigo-600/30';
+        btn6.className = 'py-2.5 px-3 rounded-xl font-semibold text-sm border transition-all bg-slate-800/70 border-slate-700 text-slate-300 hover:bg-slate-800';
+      } else {
+        btn6.className = 'py-2.5 px-3 rounded-xl font-semibold text-sm border transition-all bg-indigo-600 border-indigo-400 text-white shadow-lg shadow-indigo-600/30';
+        btn4.className = 'py-2.5 px-3 rounded-xl font-semibold text-sm border transition-all bg-slate-800/70 border-slate-700 text-slate-300 hover:bg-slate-800';
+      }
+      updateActiveLanes();
+      resetState(true);
+    }
+
+    function setSpeed(val) {
+      speedMultiplier = val;
+      document.getElementById('speedBadge').textContent = SPEED_LABELS[val];
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        const s = parseFloat(btn.dataset.speed);
+        if (s === val) {
+          btn.className = 'speed-btn py-2 rounded-xl text-xs font-bold border bg-cyan-600 border-cyan-400 text-white shadow-md shadow-cyan-600/30';
+        } else {
+          btn.className = 'speed-btn py-2 rounded-xl text-xs font-bold border bg-slate-800/70 border-slate-700 text-slate-300 hover:bg-slate-700';
+        }
+      });
+    }
+
+    function changePattern(pattern) {
+      currentPattern = pattern;
+      document.getElementById('patternDesc').textContent = PATTERN_INFO[pattern];
+      resetState(true);
+    }
+
+    function toggleWaitMode(enabled) {
+      waitMode = enabled;
+      if (!waitMode && isWaitingForInput) {
+        isWaitingForInput = false;
+        waitingNotes = [];
+        updateWaitUI();
+      }
+    }
+
+    function updateStatsUI() {
+      document.getElementById('comboDisplay').textContent = combo;
+      const attempts = hitCount + missCount;
+      const acc = attempts === 0 ? 100 : Math.round((hitCount / attempts) * 100);
+      document.getElementById('accuracyDisplay').textContent = `${acc}%`;
+
+      const finished = notes.filter(n => n.completed || n.missed).length;
+      const prog = totalNotes === 0 ? 0 : Math.round((finished / totalNotes) * 100);
+      document.getElementById('progressDisplay').textContent = `${prog}%`;
+    }
+
+    function showFeedback(text, colorClass) {
+      const container = document.getElementById('feedbackContainer');
+      const el = document.createElement('div');
+      el.className = `feedback-anim absolute left-1/2 top-[62%] text-xl sm:text-2xl font-extrabold tracking-wide drop-shadow-lg ${colorClass}`;
+      el.textContent = text;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 680);
+    }
+
+    function updateWaitUI() {
+      const banner = document.getElementById('waitBanner');
+      const keyText = document.getElementById('waitKeyText');
+
+      // Clear previous hint classes
+      activeLanes.forEach((_, idx) => {
+        const pad = document.getElementById(`pad-${idx}`);
+        if (pad) pad.classList.remove('waiting-hint');
+      });
+
+      if (isWaitingForInput && waitingNotes.length > 0) {
+        const labels = waitingNotes.map(n => activeLanes[n.lane].label);
+        keyText.textContent = labels.join(' + ');
+        banner.classList.remove('hidden');
+
+        waitingNotes.forEach(n => {
+          const pad = document.getElementById(`pad-${n.lane}`);
+          if (pad) pad.classList.add('waiting-hint');
+        });
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 6. GAME LIFECYCLE
+    // =========================================================================
+    function resetState(showOverlay = false) {
+      isRunning = false;
+      isPaused = false;
+      isWaitingForInput = false;
+      waitingNotes = [];
+      songTime = 0;
+      hitCount = 0;
+      missCount = 0;
+      combo = 0;
+      maxCombo = 0;
+      notes = generateNotes(currentPattern, keyMode);
+      totalNotes = notes.length;
+
+      updateStatsUI();
+      updateWaitUI();
+      updateStartButton();
+
+      const overlay = document.getElementById('stageOverlay');
+      if (showOverlay) {
+        document.getElementById('overlayIcon').textContent = '🎯';
+        document.getElementById('overlayTitle').textContent = '¿Listo para entrenar?';
+        document.getElementById('overlaySubtitle').innerHTML =
+          `Nivel seleccionado: <strong>${document.getElementById('patternSelect').selectedOptions[0].text}</strong>. Presiona Iniciar cuando quieras.`;
+        overlay.classList.remove('hidden');
+      }
+    }
+
+    function updateStartButton() {
+      const btn = document.getElementById('btnStart');
+      if (isRunning && !isPaused) {
+        btn.innerHTML = '<span>⏸</span> Pausar';
+        btn.className = 'col-span-2 py-3 px-4 rounded-2xl font-bold text-sm bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/30 transition-all active:scale-95 flex items-center justify-center gap-2';
+      } else if (isPaused) {
+        btn.innerHTML = '<span>▶</span> Continuar';
+        btn.className = 'col-span-2 py-3 px-4 rounded-2xl font-bold text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/30 transition-all active:scale-95 flex items-center justify-center gap-2';
+      } else {
+        btn.innerHTML = '<span>▶</span> Iniciar Práctica';
+        btn.className = 'col-span-2 py-3 px-4 rounded-2xl font-bold text-sm bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-white shadow-lg shadow-indigo-500/30 transition-all active:scale-95 flex items-center justify-center gap-2';
+      }
+    }
+
+    function startGame() {
+      initAudio();
+      const overlay = document.getElementById('stageOverlay');
+
+      if (!isRunning) {
+        resetState(false);
+        isRunning = true;
+        isPaused = false;
+        overlay.classList.add('hidden');
+        lastTimestamp = performance.now();
+      } else {
+        isPaused = !isPaused;
+        if (!isPaused) {
+          lastTimestamp = performance.now();
+        }
+      }
+      updateStartButton();
+    }
+
+    function restartGame() {
+      initAudio();
+      resetState(false);
+      isRunning = true;
+      isPaused = false;
+      document.getElementById('stageOverlay').classList.add('hidden');
+      lastTimestamp = performance.now();
+      updateStartButton();
+    }
+
+    function finishPractice() {
+      isRunning = false;
+      isPaused = false;
+      updateStartButton();
+
+      const attempts = hitCount + missCount;
+      const acc = attempts === 0 ? 100 : Math.round((hitCount / attempts) * 100);
+
+      document.getElementById('overlayIcon').textContent = acc >= 85 ? '🏆' : '👏';
+      document.getElementById('overlayTitle').textContent = '¡Práctica Completada!';
+      document.getElementById('overlaySubtitle').innerHTML =
+        `Precisión: <strong class="text-emerald-400">${acc}%</strong> · Mejor Combo: <strong class="text-cyan-400">${maxCombo}</strong>.<br>Si te sentiste cómodo(a), sube un poco la velocidad o pasa al siguiente nivel.`;
+      document.getElementById('stageOverlay').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 7. INPUT HANDLING (KEYBOARD & TOUCH)
+    // =========================================================================
+    function handleKeyPress(rawKey) {
+      const key = rawKey.toLowerCase();
+      const laneIdx = activeLanes.findIndex(l => l.key === key);
+      if (laneIdx === -1) return;
+
+      if (pressedKeys.has(key)) return; // Prevent key repeat
+      pressedKeys.add(key);
+
+      // Visual pad activation
+      const pad = document.getElementById(`pad-${laneIdx}`);
+      if (pad) {
+        pad.classList.add('active');
+        pad.style.backgroundColor = activeLanes[laneIdx].color + '33';
+        pad.style.boxShadow = `0 0 22px ${activeLanes[laneIdx].glow}`;
+      }
+
+      if (!isRunning || isPaused) {
+        // Allow testing piano sound before starting
+        playPianoNote(activeLanes[laneIdx].freq, 0.35);
+        return;
+      }
+
+      // Check Wait Mode notes first
+      if (isWaitingForInput && waitingNotes.length > 0) {
+        const matchIdx = waitingNotes.findIndex(n => n.lane === laneIdx && !n.hit);
+        if (matchIdx !== -1) {
+          const note = waitingNotes[matchIdx];
+          hitNote(note, true);
+          // Check if all waiting notes at this timestamp are now hit
+          const remaining = waitingNotes.filter(n => !n.hit);
+          if (remaining.length === 0) {
+            isWaitingForInput = false;
+            waitingNotes = [];
+            updateWaitUI();
+          } else {
+            waitingNotes = remaining;
+            updateWaitUI();
+          }
+        }
+        return;
+      }
+
+      // Normal hit detection: find closest unhit note in this lane
+      let bestNote = null;
+      let bestDiff = Infinity;
+
+      for (const note of notes) {
+        if (note.lane === laneIdx && !note.hit && !note.missed) {
+          const diff = Math.abs(note.time - songTime);
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            bestNote = note;
+          }
+        }
+      }
+
+      if (bestNote && bestDiff <= GOOD_WINDOW) {
+        const isPerfect = bestDiff <= PERFECT_WINDOW;
+        hitNote(bestNote, isPerfect);
+      } else {
+        // Soft sound even on stray tap so user hears the key
+        playPianoNote(activeLanes[laneIdx].freq, 0.2);
+      }
+    }
+
+    function handleKeyRelease(rawKey) {
+      const key = rawKey.toLowerCase();
+      pressedKeys.delete(key);
+
+      const laneIdx = activeLanes.findIndex(l => l.key === key);
+      if (laneIdx === -1) return;
+
+      const pad = document.getElementById(`pad-${laneIdx}`);
+      if (pad) {
+        pad.classList.remove('active');
+        pad.style.backgroundColor = '';
+        pad.style.boxShadow = '';
+      }
+
+      // If releasing a hold note early
+      for (const note of notes) {
+        if (note.lane === laneIdx && note.holding && !note.completed) {
+          const endTime = note.time + note.duration;
+          if (songTime >= endTime - 0.18) {
+            note.holding = false;
+            note.completed = true;
+          } else {
+            note.holding = false;
+            note.completed = true; // Gentle: don't punish harshly, just end hold
+          }
+        }
+      }
+    }
+
+    function hitNote(note, isPerfect) {
+      note.hit = true;
+      if (note.duration > 0) {
+        note.holding = true;
+      } else {
+        note.completed = true;
+      }
+
+      hitCount++;
+      combo++;
+      if (combo > maxCombo) maxCombo = combo;
+
+      playPianoNote(activeLanes[note.lane].freq, note.duration > 0 ? note.duration / speedMultiplier : 0.45);
+
+      if (isPerfect) {
+        showFeedback('¡PERFECTO!', 'text-cyan-300');
+      } else {
+        showFeedback('BIEN', 'text-emerald-300');
+      }
+      updateStatsUI();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        startGame();
+        return;
+      }
+      handleKeyPress(e.key);
+    });
+
+    window.addEventListener('keyup', (e) => {
+      handleKeyRelease(e.key);
+    });
+
+    // =========================================================================
+    // 8. UPDATE & RENDER LOOP
+    // =========================================================================
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvasW = rect.width;
+      canvasH = rect.height;
+      hitLineY = canvasH - 64;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    function update(now) {
+      if (!isRunning || isPaused) return;
+
+      const dt = Math.min(0.05, (now - lastTimestamp) / 1000);
+      lastTimestamp = now;
+
+      if (!isWaitingForInput) {
+        songTime += dt * speedMultiplier;
+      }
+
+      // Check Wait Mode trigger
+      if (waitMode && !isWaitingForInput) {
+        const dueNotes = notes.filter(n => !n.hit && !n.missed && n.time <= songTime);
+        if (dueNotes.length > 0) {
+          // Freeze gently at the earliest due note's exact time
+          const targetTime = Math.min(...dueNotes.map(n => n.time));
+          songTime = targetTime;
+          waitingNotes = notes.filter(n => !n.hit && !n.missed && Math.abs(n.time - targetTime) < 0.05);
+          isWaitingForInput = true;
+          updateWaitUI();
+        }
+      }
+
+      // Update active hold notes & misses
+      for (const note of notes) {
+        if (note.holding && !note.completed) {
+          if (songTime >= note.time + note.duration) {
+            note.holding = false;
+            note.completed = true;
+            updateStatsUI();
+          }
+        }
+
+        if (!waitMode && !note.hit && !note.missed && songTime > note.time + MISS_WINDOW) {
+          note.missed = true;
+          missCount++;
+          combo = 0;
+          playMissSound();
+          showFeedback('INTENTA DE NUEVO', 'text-rose-400');
+          updateStatsUI();
+        }
+      }
+
+      // Check if all notes finished
+      if (notes.length > 0 && notes.every(n => n.completed || n.missed)) {
+        const lastEnd = Math.max(...notes.map(n => n.time + n.duration));
+        if (songTime > lastEnd + 0.6) {
+          finishPractice();
+        }
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvasW, canvasH);
+
+      const laneCount = activeLanes.length;
+      const laneW = canvasW / laneCount;
+
+      // 1. Draw Lanes & Key Press Highlights
+      for (let i = 0; i < laneCount; i++) {
+        const x = i * laneW;
+        const lane = activeLanes[i];
+        const isPressed = pressedKeys.has(lane.key);
+
+        // Subtle alternating lane tint
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.015)' : 'rgba(255, 255, 255, 0.03)';
+        ctx.fillRect(x, 0, laneW, canvasH);
+
+        // Beam glow when pressed
+        if (isPressed) {
+          const grad = ctx.createLinearGradient(0, hitLineY, 0, 0);
+          grad.addColorStop(0, lane.color + '55');
+          grad.addColorStop(0.6, lane.color + '15');
+          grad.addColorStop(1, 'transparent');
+          ctx.fillStyle = grad;
+          ctx.fillRect(x, 0, laneW, hitLineY);
+        }
+
+        // Lane divider line
+        if (i > 0) {
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, canvasH);
+          ctx.stroke();
+        }
+      }
+
+      // 2. Draw Glowing Hit Line
+      ctx.save();
+      ctx.shadowColor = '#38bdf8';
+      ctx.shadowBlur = 16;
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.9)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, hitLineY);
+      ctx.lineTo(canvasW, hitLineY);
+      ctx.stroke();
+      ctx.restore();
+
+      // 3. Draw Target Receptors on Hit Line
+      for (let i = 0; i < laneCount; i++) {
+        const lane = activeLanes[i];
+        const cx = i * laneW + laneW / 2;
+        const isPressed = pressedKeys.has(lane.key);
+        const isWaitingLane = waitingNotes.some(n => n.lane === i);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(i * laneW + 10, hitLineY - 14, laneW - 20, 28, 10);
+        ctx.fillStyle = isPressed ? lane.color + '88' : 'rgba(15, 23, 42, 0.85)';
+        ctx.fill();
+        ctx.lineWidth = isWaitingLane ? 3 : 2;
+        ctx.strokeStyle = isWaitingLane ? '#facc15' : (isPressed ? '#ffffff' : lane.color);
+        ctx.stroke();
+
+        // Key letter inside receptor
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 13px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(lane.label, cx, hitLineY);
+        ctx.restore();
+      }
+
+      // 4. Draw Falling Notes
+      const pixelsPerSec = hitLineY / BASE_SCROLL_TIME;
+
+      for (const note of notes) {
+        if (note.completed || note.missed) continue;
+
+        const lane = activeLanes[note.lane];
+        const x = note.lane * laneW + 12;
+        const w = laneW - 24;
+
+        // Calculate Y position
+        const timeDiff = note.time - songTime;
+        const headY = hitLineY - (timeDiff * pixelsPerSec);
+
+        // Skip if far above screen
+        if (headY < -300) continue;
+
+        // Draw Hold Tail if duration > 0
+        if (note.duration > 0) {
+          const tailEndY = hitLineY - ((note.time + note.duration - songTime) * pixelsPerSec);
+          const clampedHeadY = note.holding ? hitLineY : headY;
+          const tailHeight = Math.max(0, clampedHeadY - tailEndY);
+
+          if (tailHeight > 0) {
+            ctx.save();
+            const tailX = x + w * 0.25;
+            const tailW = w * 0.5;
+            const grad = ctx.createLinearGradient(0, tailEndY, 0, clampedHeadY);
+            grad.addColorStop(0, lane.color + '66');
+            grad.addColorStop(1, lane.color + 'dd');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.roundRect(tailX, tailEndY, tailW, tailHeight, 8);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        // Draw Note Head (if not already holding past the head)
+        if (!note.holding) {
+          ctx.save();
+          ctx.shadowColor = lane.color;
+          ctx.shadowBlur = 14;
+          ctx.fillStyle = lane.color;
+          ctx.beginPath();
+          ctx.roundRect(x, headY - 12, w, 24, 10);
+          ctx.fill();
+
+          // Glossy inner highlight
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+          ctx.beginPath();
+          ctx.roundRect(x + 4, headY - 9, w - 8, 7, 4);
+          ctx.fill();
+
+          // Key label on note for beginners
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 12px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(lane.label, x + w / 2, headY + 1);
+          ctx.restore();
+        }
+      }
+    }
+
+    function gameLoop(now) {
+      update(now);
+      draw();
+      requestAnimationFrame(gameLoop);
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    window.onload = function () {
+      updateActiveLanes();
+      resizeCanvas();
+      resetState(true);
+      requestAnimationFrame(gameLoop);
+    };
+  </script>
+</body>
+</html>
