@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Entrenador Exacto 6K - Sad Love on the Moon (Réplica de tu Video)</title>
+  <title>Entrenador Completo Rhythm Capture - Sad Love of the Moon (Niveles 1 al 7)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
@@ -15,7 +15,7 @@
 
     body {
       font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at 50% 0%, #172038 0%, #090d1a 55%, #04060d 100%);
+      background: radial-gradient(circle at 50% 0%, #171c36 0%, #090c18 55%, #04060c 100%);
       color: #f8fafc;
       margin: 0;
       min-height: 100vh;
@@ -23,17 +23,17 @@
     }
 
     .glass-panel {
-      background: rgba(13, 18, 34, 0.84);
+      background: rgba(13, 17, 32, 0.86);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(148, 163, 184, 0.16);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
     }
 
     .stage-container {
       position: relative;
-      background: radial-gradient(ellipse at 50% 18%, #1a2442 0%, #080b14 70%, #03050a 100%);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      box-shadow: 0 0 45px rgba(56, 189, 248, 0.14), inset 0 0 45px rgba(0, 0, 0, 0.8);
+      background: radial-gradient(ellipse at 50% 15%, #1d2238 0%, #090b12 72%, #040509 100%);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.12), inset 0 0 45px rgba(0, 0, 0, 0.8);
       overflow: hidden;
     }
 
@@ -41,6 +41,7 @@
       display: block;
       width: 100%;
       height: 100%;
+      cursor: pointer;
     }
 
     .key-pad {
@@ -54,7 +55,7 @@
     .key-pad.holding-glow {
       border-color: #fb923c !important;
       background-color: rgba(251, 146, 60, 0.28) !important;
-      box-shadow: 0 0 24px rgba(249, 115, 22, 0.9), inset 0 0 14px rgba(251, 191, 36, 0.45) !important;
+      box-shadow: 0 0 22px rgba(249, 115, 22, 0.9), inset 0 0 12px rgba(251, 191, 36, 0.45) !important;
     }
 
     .key-pad.waiting-hint {
@@ -67,33 +68,29 @@
         border-color: #facc15;
       }
       100% {
-        box-shadow: 0 0 28px rgba(250, 204, 21, 1), inset 0 0 18px rgba(250, 204, 21, 0.55);
+        box-shadow: 0 0 26px rgba(250, 204, 21, 1), inset 0 0 16px rgba(250, 204, 21, 0.55);
         border-color: #fef08a;
       }
     }
 
     @keyframes judgePop {
-      0% { transform: translate(-50%, -35%) scale(0.7); opacity: 0; }
-      18% { transform: translate(-50%, -55%) scale(1.15); opacity: 1; }
+      0% { transform: translate(-50%, -35%) scale(0.72); opacity: 0; }
+      18% { transform: translate(-50%, -55%) scale(1.14); opacity: 1; }
       100% { transform: translate(-50%, -82%) scale(0.98); opacity: 0; }
     }
 
     .judge-anim {
-      animation: judgePop 0.52s ease-out forwards;
+      animation: judgePop 0.5s ease-out forwards;
     }
 
-    .seq-chip {
-      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+    .queue-item {
+      transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
     }
 
-    .seq-chip.current {
-      transform: scale(1.12);
-      box-shadow: 0 0 16px rgba(250, 204, 21, 0.95);
-      outline: 2px solid #facc15;
-    }
-
-    .seq-chip.done {
-      opacity: 0.35;
+    .queue-item.current {
+      transform: scale(1.03);
+      border-color: #facc15 !important;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
     }
 
     input[type="range"] {
@@ -101,11 +98,11 @@
     }
 
     ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
     }
     ::-webkit-scrollbar-track {
-      background: #090d1a;
+      background: #090c18;
     }
     ::-webkit-scrollbar-thumb {
       background: #334155;
@@ -113,270 +110,378 @@
     }
   </style>
 </head>
-<body class="flex flex-col items-center p-2 sm:p-4">
+<body class="flex flex-col items-center p-2 sm:p-3">
 
-  <!-- Header -->
-  <header class="w-full max-w-7xl flex flex-col md:flex-row items-center justify-between gap-2.5 mb-3">
-    <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 flex items-center justify-center shadow-lg shadow-sky-500/30 text-lg">
-        🎹
+  <!-- Top Header -->
+  <header class="w-full max-w-[1440px] flex flex-wrap items-center justify-between gap-2 mb-2.5">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-sky-400 via-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-violet-500/30 text-base">
+        🌙
       </div>
       <div>
-        <h1 class="text-base sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-sky-200 to-cyan-300 bg-clip-text text-transparent">
-          Entrenador Exacto 6K — Sad Love on the Moon
+        <h1 class="text-sm sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-white via-sky-200 to-fuchsia-200 bg-clip-text text-transparent leading-tight">
+          Entrenador Completo Rhythm Capture — Sad Love of the Moon (Niveles 1 al 7)
         </h1>
-        <p class="text-[11px] sm:text-xs text-slate-400">
-          Réplica de tu video (<span class="text-sky-300 font-semibold">6K EASY</span>) · Dedos medios <span class="text-sky-400 font-bold">D</span> y <span class="text-sky-400 font-bold">K</span> son <span class="text-sky-300 font-semibold">AZULES</span>, el resto <span class="text-white font-semibold">BLANCAS</span>
+        <p class="text-[10px] sm:text-xs text-slate-400">
+          Controles: <span class="text-sky-300 font-semibold">Q / W</span> separación · <span class="text-sky-300 font-semibold">Espacio</span> Pausar · <span class="text-sky-300 font-semibold">R</span> Reiniciar
         </p>
       </div>
     </div>
 
-    <!-- Top Live Stats + Audio -->
-    <div class="glass-panel rounded-2xl px-3.5 py-2 flex items-center gap-3 sm:gap-4">
+    <!-- Live HUD & Audio Volume -->
+    <div class="glass-panel rounded-2xl px-3 py-1.5 flex items-center gap-3">
       <div class="text-center">
-        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Puntaje</div>
-        <div id="scoreDisplay" class="text-base sm:text-lg font-black text-white leading-none font-mono">0</div>
+        <div class="text-[9px] uppercase tracking-wider text-slate-400 font-bold">Puntaje</div>
+        <div id="scoreDisplay" class="text-sm sm:text-base font-black text-white leading-none font-mono">0</div>
       </div>
-      <div class="h-6 w-px bg-slate-700/70"></div>
+      <div class="h-5 w-px bg-slate-700/70"></div>
       <div class="text-center">
-        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Combo</div>
-        <div id="comboDisplay" class="text-base sm:text-lg font-black text-amber-300 leading-none">0</div>
+        <div class="text-[9px] uppercase tracking-wider text-slate-400 font-bold">Combo</div>
+        <div id="comboDisplay" class="text-sm sm:text-base font-black text-amber-300 leading-none">0</div>
       </div>
-      <div class="h-6 w-px bg-slate-700/70"></div>
+      <div class="h-5 w-px bg-slate-700/70"></div>
       <div class="text-center">
-        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Precisión</div>
+        <div class="text-[9px] uppercase tracking-wider text-slate-400 font-bold">Precisión</div>
         <div id="accuracyDisplay" class="text-sm sm:text-base font-bold text-emerald-400 leading-none">100%</div>
       </div>
-      <div class="h-6 w-px bg-slate-700/70"></div>
-      <button id="muteBtn" onclick="toggleMute()" title="Silenciar / Activar sonido"
-        class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-sm transition">
-        🔊
-      </button>
+      <div class="h-5 w-px bg-slate-700/70"></div>
+      <div class="flex items-center gap-1.5">
+        <button id="muteBtn" onclick="toggleMute()" title="Silenciar / Activar sonido"
+          class="w-7 h-7 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-xs transition">
+          🔊
+        </button>
+        <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.65" oninput="setVolume(this.value)"
+          class="w-16 sm:w-20 cursor-pointer" title="Volumen de música">
+      </div>
     </div>
   </header>
 
-  <!-- Main Workspace -->
-  <main class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1 items-start">
+  <!-- Main 3-Column Workspace (Optimized for 1366x768 & 1920x1080) -->
+  <main class="w-full max-w-[1440px] grid grid-cols-1 lg:grid-cols-12 gap-2.5 flex-1 items-start">
 
-    <!-- Left Controls Panel -->
-    <aside class="lg:col-span-4 glass-panel rounded-3xl p-3.5 sm:p-4 flex flex-col gap-3">
+    <!-- LEFT COLUMN: Settings & Controls -->
+    <aside class="lg:col-span-3 glass-panel rounded-3xl p-3 flex flex-col gap-2.5">
 
-      <!-- Section Selector -->
-      <div>
-        <label for="sectionSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-          1. Sección del Video (6K EASY)
-        </label>
-        <select id="sectionSelect" onchange="changeSection(this.value)"
-          class="w-full bg-slate-900/95 border border-sky-500/40 text-slate-100 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:border-sky-400">
-          <option value="all" selected>Secuencia Completa (0:00 – 0:26)</option>
-          <option value="p1">Parte 1: Inicio y Escaleras (0:00 – 0:13)</option>
-          <option value="p2">Parte 2: Notas Largas K y S (0:13 – 0:20)</option>
-          <option value="p3">Parte 3: Tramo del Game Over (S larga + J, K, L)</option>
-        </select>
-        <p id="sectionTip" class="text-[11px] text-slate-400 mt-1 leading-snug">
-          Secuencia exacta transcrita de tus 26 segundos en 6K EASY.
-        </p>
-      </div>
-
-      <!-- Speed Selector -->
-      <div>
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">2. Velocidad (Tempo)</span>
-          <span id="speedBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">
-            0.40x (Muy lento)
-          </span>
-        </div>
-        <div class="grid grid-cols-6 gap-1">
-          <button onclick="setSpeed(0.25)" data-speed="0.25" class="speed-btn py-1.5 rounded-lg text-[11px] font-bold border bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700">0.25x</button>
-          <button onclick="setSpeed(0.40)" data-speed="0.4" class="speed-btn py-1.5 rounded-lg text-[11px] font-bold border bg-sky-600 border-sky-400 text-white">0.40x</button>
-          <button onclick="setSpeed(0.55)" data-speed="0.55" class="speed-btn py-1.5 rounded-lg text-[11px] font-bold border bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700">0.55x</button>
-          <button onclick="setSpeed(0.70)" data-speed="0.7" class="speed-btn py-1.5 rounded-lg text-[11px] font-bold border bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700">0.70x</button>
-          <button onclick="setSpeed(0.85)" data-speed="0.85" class="speed-btn py-1.5 rounded-lg text-[11px] font-bold border bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700">0.85x</button>
-          <button onclick="setSpeed(1.00)" data-speed="1" class="speed-btn py-1.5 rounded-lg text-[11px] font-bold border bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700">1.0x</button>
-        </div>
-      </div>
-
-      <!-- Visual Scroll Speed (Q / W) -->
+      <!-- 1. Level Selector (1 to 7) -->
       <div>
         <div class="flex items-center justify-between mb-1">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">3. Separación de Caída (Q / W)</span>
-          <span id="scrollBadge" class="text-[11px] font-bold text-cyan-300">1.5x</span>
+          <label for="levelSelect" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            1. Nivel Progresivo (1 al 7)
+          </label>
+          <span id="keyModeLockBadge" class="hidden text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            Bloqueado
+          </span>
         </div>
-        <input id="scrollSlider" type="range" min="1.0" max="2.5" step="0.1" value="1.5" oninput="setScrollSpeed(parseFloat(this.value))"
+        <select id="levelSelect" onchange="changeLevel(this.value)"
+          class="w-full bg-slate-900/95 border border-sky-500/40 text-slate-100 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-sky-400">
+          <option value="1">Nivel 1: Memoria de Dedos (Básico)</option>
+          <option value="2">Nivel 2: Alternancia y Cruces</option>
+          <option value="3">Nivel 3: Notas Largas (Mantener)</option>
+          <option value="4">Nivel 4: Acordes y Dobles</option>
+          <option value="5">Nivel 5: Desafío Mixto Progresivo</option>
+          <option value="6">Nivel 6: Simulador 4K — Sad Love (1:15)</option>
+          <option value="7" selected>★ Nivel 7: Réplica Exacta 6K (Tu Video)</option>
+        </select>
+        <p id="levelDesc" class="text-[10px] text-slate-400 mt-1 leading-snug"></p>
+      </div>
+
+      <!-- Key Mode Selector (4K / 6K) -->
+      <div class="flex items-center justify-between bg-slate-900/70 rounded-xl p-1.5 border border-slate-700/70">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 pl-1.5">Modo Teclas:</span>
+        <div class="flex gap-1">
+          <button id="btn4K" onclick="setKeyMode(4)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">4K (D,F,J,K)</button>
+          <button id="btn6K" onclick="setKeyMode(6)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">6K (S..L)</button>
+        </div>
+      </div>
+
+      <!-- Sub-section Selector (Visible in Level 6 & 7) -->
+      <div id="sectionBox" class="p-2 rounded-2xl bg-sky-950/35 border border-sky-500/30">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Sección de la Canción</span>
+          <label class="flex items-center gap-1 text-[10px] text-slate-200 cursor-pointer font-semibold">
+            <input type="checkbox" id="loopToggle" onchange="toggleLoop(this.checked)" class="rounded accent-sky-400">
+            <span>🔁 Modo Bucle</span>
+          </label>
+        </div>
+        <select id="sectionSelect" onchange="changeSection(this.value)"
+          class="w-full bg-slate-900/95 border border-slate-700 text-slate-100 text-[11px] rounded-xl px-2 py-1.5 focus:outline-none focus:border-sky-400">
+        </select>
+      </div>
+
+      <!-- Speed Control (0.25x to 1.25x) -->
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">2. Velocidad</span>
+          <span id="speedBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">
+            0.50x
+          </span>
+        </div>
+        <div class="grid grid-cols-5 gap-1 mb-1.5">
+          <button onclick="setSpeed(0.35)" data-speed="0.35" class="speed-btn py-1 rounded-lg text-[10px] font-bold border">0.35x</button>
+          <button onclick="setSpeed(0.50)" data-speed="0.5"  class="speed-btn py-1 rounded-lg text-[10px] font-bold border">0.50x</button>
+          <button onclick="setSpeed(0.70)" data-speed="0.7"  class="speed-btn py-1 rounded-lg text-[10px] font-bold border">0.70x</button>
+          <button onclick="setSpeed(0.85)" data-speed="0.85" class="speed-btn py-1 rounded-lg text-[10px] font-bold border">0.85x</button>
+          <button onclick="setSpeed(1.00)" data-speed="1"    class="speed-btn py-1 rounded-lg text-[10px] font-bold border">1.0x</button>
+        </div>
+        <input id="speedSlider" type="range" min="0.25" max="1.25" step="0.05" value="0.50" oninput="setSpeed(parseFloat(this.value))"
           class="w-full cursor-pointer">
       </div>
 
-      <!-- Practice Modes -->
-      <div class="grid grid-cols-1 gap-2">
-        <!-- Wait Mode -->
-        <div class="px-3 py-2 rounded-2xl bg-emerald-950/35 border border-emerald-500/30 flex items-center justify-between gap-2">
-          <div>
-            <div class="text-xs font-bold text-emerald-300">🛡️ Modo Espera (Sin estrés)</div>
-            <div class="text-[10px] text-slate-400">Congela la nota en la línea hasta que aciertes</div>
-          </div>
-          <label class="relative inline-flex items-center cursor-pointer shrink-0">
-            <input type="checkbox" id="waitModeToggle" onchange="toggleWaitMode(this.checked)" class="sr-only peer">
-            <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
-          </label>
+      <!-- Note Separation (Scroll Speed Q/W) -->
+      <div>
+        <div class="flex items-center justify-between mb-0.5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">3. Separación Notas (Q / W)</span>
+          <span id="scrollBadge" class="text-[10px] font-bold text-cyan-300">1.5x</span>
         </div>
-
-        <!-- Loop Mode -->
-        <div class="px-3 py-2 rounded-2xl bg-sky-950/35 border border-sky-500/30 flex items-center justify-between gap-2">
-          <div>
-            <div class="text-xs font-bold text-sky-300">🔁 Bucle (Repetir sección)</div>
-            <div class="text-[10px] text-slate-400">Repite automáticamente la parte elegida</div>
-          </div>
-          <label class="relative inline-flex items-center cursor-pointer shrink-0">
-            <input type="checkbox" id="loopToggle" onchange="toggleLoop(this.checked)" class="sr-only peer">
-            <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-sky-500"></div>
-          </label>
-        </div>
-
-        <!-- Exam Mode -->
-        <div class="px-3 py-2 rounded-2xl bg-rose-950/30 border border-rose-500/30 flex items-center justify-between gap-2">
-          <div>
-            <div class="text-xs font-bold text-rose-300">❤️ Modo Parcial (Con Game Over)</div>
-            <div class="text-[10px] text-slate-400">Activa la barra de vida real con Game Over</div>
-          </div>
-          <label class="relative inline-flex items-center cursor-pointer shrink-0">
-            <input type="checkbox" id="examModeToggle" onchange="toggleExamMode(this.checked)" class="sr-only peer">
-            <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-rose-500"></div>
-          </label>
-        </div>
+        <input id="scrollSlider" type="range" min="0.6" max="2.5" step="0.1" value="1.5" oninput="setScrollSpeed(parseFloat(this.value))"
+          class="w-full cursor-pointer">
       </div>
 
-      <!-- Start / Restart Buttons -->
-      <div class="grid grid-cols-3 gap-2 pt-0.5">
+      <!-- Practice Checkboxes -->
+      <div class="flex flex-col gap-1.5">
+        <label class="px-2.5 py-1.5 rounded-xl bg-emerald-950/35 border border-emerald-500/30 flex items-center justify-between gap-2 cursor-pointer">
+          <div>
+            <div class="text-[11px] font-bold text-emerald-300">🛡️ Modo Espera (Sin estrés)</div>
+            <div class="text-[9px] text-slate-400">Pausa la nota en la línea hasta acertar</div>
+          </div>
+          <input type="checkbox" id="waitModeToggle" onchange="toggleWaitMode(this.checked)" class="w-4 h-4 accent-emerald-400 rounded">
+        </label>
+
+        <label class="px-2.5 py-1.5 rounded-xl bg-rose-950/30 border border-rose-500/30 flex items-center justify-between gap-2 cursor-pointer">
+          <div>
+            <div class="text-[11px] font-bold text-rose-300">❤️ Modo Parcial (Barra de Vida)</div>
+            <div class="text-[9px] text-slate-400">Activa vida real y pantalla Game Over</div>
+          </div>
+          <input type="checkbox" id="examModeToggle" onchange="toggleExamMode(this.checked)" class="w-4 h-4 accent-rose-500 rounded">
+        </label>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="grid grid-cols-3 gap-1.5 pt-0.5">
         <button id="btnStart" onclick="startGame()"
-          class="col-span-2 py-2.5 px-4 rounded-2xl font-bold text-sm bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-lg shadow-sky-600/30 transition active:scale-95 flex items-center justify-center gap-2">
+          class="col-span-2 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-lg shadow-sky-600/25 transition active:scale-95 flex items-center justify-center gap-1.5">
           <span>▶</span> Iniciar
         </button>
         <button onclick="restartGame()"
-          class="py-2.5 px-3 rounded-2xl font-bold text-sm bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 transition active:scale-95">
-          ↺ Reiniciar
+          class="py-2 px-2 rounded-xl font-bold text-xs bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 transition active:scale-95">
+          ↺ (R)
         </button>
       </div>
-
-      <!-- Collapsible "Guía de Teclas en Orden" -->
-      <details open class="rounded-2xl bg-slate-900/75 border border-slate-700/80 p-2.5">
-        <summary class="text-xs font-bold text-sky-300 cursor-pointer flex items-center justify-between">
-          <span>📋 Guía de Teclas en Orden</span>
-          <span class="text-[10px] text-slate-400 font-normal">Resalta en vivo</span>
-        </summary>
-        <div id="sequenceGuide" class="mt-2 max-h-40 overflow-y-auto flex flex-wrap gap-1.5 pr-1"></div>
-      </details>
     </aside>
 
-    <!-- Right 3D Highway Stage -->
-    <section class="lg:col-span-8 flex flex-col gap-2.5 w-full">
+    <!-- CENTER COLUMN: 3D Highway Stage & Visual Keyboard -->
+    <section class="lg:col-span-6 flex flex-col gap-2 w-full">
 
-      <!-- Progress Strip -->
-      <div class="glass-panel rounded-2xl px-4 py-2 flex flex-col gap-1.5">
+      <!-- Progress Bar Strip -->
+      <div class="glass-panel rounded-2xl px-3.5 py-2 flex flex-col gap-1">
         <div class="flex items-center justify-between text-xs">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-            <span id="stageStatusLabel" class="font-bold text-sky-200">Sad love of the Moon / 6KE</span>
+          <div class="flex items-center gap-2 truncate">
+            <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse shrink-0"></span>
+            <span id="stageStatusLabel" class="font-bold text-sky-200 truncate">Nivel 7: Sad Love of the Moon (6K)</span>
           </div>
-          <span id="timeDisplay" class="font-mono font-bold text-slate-300">0:00 / 0:26</span>
+          <span id="timeDisplay" class="font-mono font-bold text-slate-300 shrink-0 ml-2">0:00 / 0:26</span>
         </div>
         <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-          <div id="songProgressBar" class="h-full bg-gradient-to-r from-sky-400 via-blue-500 to-amber-400 transition-all duration-100" style="width: 0%"></div>
+          <div id="songProgressBar" class="h-full bg-gradient-to-r from-sky-400 via-violet-500 to-amber-400 transition-all duration-100" style="width: 0%"></div>
         </div>
       </div>
 
       <!-- 3D Perspective Canvas Stage -->
-      <div class="stage-container rounded-3xl w-full h-[390px] sm:h-[450px] relative">
+      <div class="stage-container rounded-3xl w-full h-[380px] sm:h-[430px] relative">
         <canvas id="gameCanvas"></canvas>
 
-        <!-- Waiting Mode Banner -->
-        <div id="waitBanner" class="hidden absolute top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/70 text-amber-200 text-xs sm:text-sm font-bold backdrop-blur-md shadow-lg whitespace-nowrap">
+        <!-- Wait Mode Banner -->
+        <div id="waitBanner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-amber-500/25 border border-amber-400/80 text-amber-100 text-xs sm:text-sm font-extrabold backdrop-blur-md shadow-lg whitespace-nowrap">
           ⏸ Oprime: <span id="waitKeyText" class="text-amber-300 underline ml-1">S</span>
         </div>
 
-        <!-- Centered Judgment Container -->
+        <!-- Centered Judgment & Combo Container -->
         <div id="judgeContainer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
 
-        <!-- Bottom Health Bar inside Stage (like Rhythm Capture) -->
-        <div id="healthBarOverlay" class="absolute bottom-2.5 left-4 right-4 flex items-center gap-2 pointer-events-none">
-          <span class="text-[10px] font-black uppercase tracking-wider text-slate-300 bg-slate-950/70 px-2 py-0.5 rounded-md border border-slate-700/70">
-            6KE
+        <!-- Bottom Health Bar Overlay -->
+        <div id="healthBarOverlay" class="absolute bottom-2 left-3.5 right-3.5 flex items-center gap-2 pointer-events-none">
+          <span id="modeBadgeStage" class="text-[10px] font-black uppercase tracking-wider text-slate-200 bg-slate-950/75 px-2 py-0.5 rounded-md border border-slate-700/80">
+            6K
           </span>
-          <div class="flex-1 h-2.5 bg-slate-950/85 rounded-full overflow-hidden border border-slate-700/80 shadow-inner">
+          <div class="flex-1 h-2 bg-slate-950/85 rounded-full overflow-hidden border border-slate-700/80">
             <div id="healthBarFill" class="h-full bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400 transition-all duration-150" style="width: 100%"></div>
           </div>
-          <span id="healthText" class="text-[10px] font-mono font-bold text-slate-200 bg-slate-950/70 px-2 py-0.5 rounded-md border border-slate-700/70">
-            100%
+          <span id="healthText" class="text-[10px] font-mono font-bold text-slate-200 bg-slate-950/75 px-2 py-0.5 rounded-md border border-slate-700/80">
+            PRÁCTICA
           </span>
         </div>
 
-        <!-- Start / Results / Game Over Overlay -->
-        <div id="stageOverlay" class="absolute inset-0 bg-slate-950/84 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center z-10">
-          <div id="overlayIcon" class="text-5xl mb-2">🎹</div>
-          <h2 id="overlayTitle" class="text-xl sm:text-3xl font-black text-white mb-1.5">
-            Sad Love on the Moon (6K EASY)
+        <!-- Start / Results / Game Over Modal Overlay -->
+        <div id="stageOverlay" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center z-10">
+          <div id="overlayIcon" class="text-4xl sm:text-5xl mb-1.5">🌙</div>
+          <h2 id="overlayTitle" class="text-lg sm:text-2xl font-black text-white mb-1">
+            Entrenador Rhythm Capture
           </h2>
-          <p id="overlaySubtitle" class="text-xs sm:text-sm text-slate-300 max-w-md mb-4 leading-relaxed">
-            Recuerda el truco visual: tus dedos medios (<strong class="text-sky-400">D</strong> y <strong class="text-sky-400">K</strong>) son las únicas teclas <strong>AZULES</strong>. Las demás (<strong class="text-white">S, F, J, L</strong>) son <strong>BLANCAS</strong>.
+          <p id="overlaySubtitle" class="text-xs text-slate-300 max-w-md mb-3 leading-relaxed">
+            Selecciona tu nivel, ajusta la velocidad y presiona <strong>Iniciar</strong> o la barra espaciadora.
           </p>
 
           <!-- Results Breakdown -->
-          <div id="resultsGrid" class="hidden grid-cols-4 gap-2 w-full max-w-md mb-4">
-            <div class="bg-slate-900/90 border border-amber-400/30 rounded-xl p-2">
-              <div class="text-[10px] text-amber-300 font-bold uppercase">Perfect!</div>
-              <div id="resPerfect" class="text-lg font-black text-white">0</div>
+          <div id="resultsGrid" class="hidden grid-cols-4 gap-2 w-full max-w-md mb-3">
+            <div class="bg-slate-900/90 border border-amber-400/30 rounded-xl p-1.5">
+              <div class="text-[9px] text-amber-300 font-bold uppercase">Perfect!</div>
+              <div id="resPerfect" class="text-base font-black text-white">0</div>
             </div>
-            <div class="bg-slate-900/90 border border-sky-400/30 rounded-xl p-2">
-              <div class="text-[10px] text-sky-300 font-bold uppercase">Good</div>
-              <div id="resGood" class="text-lg font-black text-white">0</div>
+            <div class="bg-slate-900/90 border border-sky-400/30 rounded-xl p-1.5">
+              <div class="text-[9px] text-sky-300 font-bold uppercase">Good</div>
+              <div id="resGood" class="text-base font-black text-white">0</div>
             </div>
-            <div class="bg-slate-900/90 border border-rose-500/30 rounded-xl p-2">
-              <div class="text-[10px] text-rose-300 font-bold uppercase">Miss</div>
-              <div id="resMiss" class="text-lg font-black text-white">0</div>
+            <div class="bg-slate-900/90 border border-rose-500/30 rounded-xl p-1.5">
+              <div class="text-[9px] text-rose-300 font-bold uppercase">Miss</div>
+              <div id="resMiss" class="text-base font-black text-white">0</div>
             </div>
-            <div class="bg-slate-900/90 border border-emerald-400/30 rounded-xl p-2">
-              <div class="text-[10px] text-emerald-300 font-bold uppercase">Precisión</div>
-              <div id="resAcc" class="text-lg font-black text-white">100%</div>
+            <div class="bg-slate-900/90 border border-emerald-400/30 rounded-xl p-1.5">
+              <div class="text-[9px] text-emerald-300 font-bold uppercase">Precisión</div>
+              <div id="resAcc" class="text-base font-black text-white">100%</div>
             </div>
           </div>
 
-          <div id="recommendationBox" class="hidden text-xs text-sky-200 bg-sky-950/60 border border-sky-500/40 rounded-xl px-4 py-2 mb-4 max-w-md"></div>
+          <div id="recommendationBox" class="hidden text-[11px] text-sky-200 bg-sky-950/60 border border-sky-500/40 rounded-xl px-3 py-1.5 mb-3 max-w-md"></div>
 
-          <div class="flex gap-2.5">
-            <button onclick="startGame()"
-              class="px-7 py-2.5 rounded-2xl font-bold text-sm bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-xl shadow-sky-600/30 transition active:scale-95">
-              ▶ Comenzar (Espacio / Enter)
+          <div class="flex flex-wrap justify-center gap-2">
+            <button id="btnPrimaryOverlay" onclick="startGame()"
+              class="px-6 py-2 rounded-2xl font-bold text-xs sm:text-sm bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-xl shadow-sky-600/30 transition active:scale-95">
+              ▶ Comenzar
             </button>
-            <button id="btnRetryOverlay" onclick="restartGame()" class="hidden px-5 py-2.5 rounded-2xl font-bold text-sm bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 transition active:scale-95">
-              ↺ Reintentar
+            <button id="btnRetryOverlay" onclick="restartGame()"
+              class="hidden px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 transition active:scale-95">
+              ↺ Repetir
+            </button>
+            <button id="btnNextLevelOverlay" onclick="goToNextLevel()"
+              class="hidden px-5 py-2 rounded-2xl font-bold text-xs sm:text-sm bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 shadow-lg transition active:scale-95">
+              Siguiente Nivel ➔
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Interactive 6K Visual Keyboard -->
-      <div id="fingerGuide" class="grid grid-cols-6 gap-1.5 sm:gap-2 w-full"></div>
-
+      <!-- Interactive Visual Keyboard / Finger Guide -->
+      <div id="fingerGuide" class="grid gap-1.5 w-full"></div>
     </section>
+
+    <!-- RIGHT COLUMN: Live Key Queue & Custom Audio Loader -->
+    <aside class="lg:col-span-3 flex flex-col gap-2.5">
+
+      <!-- Live "Guía de Teclas en Orden" (Next 8-10 notes) -->
+      <div class="glass-panel rounded-3xl p-3 flex flex-col">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-sky-300">
+            📋 Guía de Teclas en Orden
+          </h2>
+          <span class="text-[10px] text-slate-400">Próximas 10</span>
+        </div>
+        <div id="liveQueueContainer" class="flex flex-col gap-1.5 min-h-[270px] max-h-[340px] overflow-y-auto pr-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Custom Audio Loader (MP3/WAV/MP4) + Offset -->
+      <div class="glass-panel rounded-3xl p-3 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-fuchsia-300">
+            🎵 Música de Fondo
+          </h2>
+          <span id="audioSourceBadge" class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-200 border border-violet-500/30">
+            Sintetizador
+          </span>
+        </div>
+
+        <label class="w-full py-2 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-slate-200 text-[11px] font-bold text-center cursor-pointer transition flex items-center justify-center gap-1.5">
+          <span>📂 Cargar Audio Propio (MP3/WAV/MP4)</span>
+          <input id="customAudioInput" type="file" accept="audio/*,video/mp4" onchange="loadCustomAudio(event)" class="hidden">
+        </label>
+
+        <div id="customAudioControls" class="hidden flex flex-col gap-1.5 pt-1 border-t border-slate-700/60">
+          <div id="customAudioName" class="text-[10px] text-emerald-300 truncate font-medium"></div>
+          <div class="flex items-center justify-between text-[10px] text-slate-300">
+            <span>Desfase (Offset):</span>
+            <span id="offsetBadge" class="font-mono font-bold text-sky-300">0 ms</span>
+          </div>
+          <input id="offsetSlider" type="range" min="-500" max="500" step="10" value="0" oninput="setAudioOffset(this.value)"
+            class="w-full cursor-pointer">
+          <button onclick="clearCustomAudio()"
+            class="py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-bold text-slate-300 transition">
+            ↺ Volver a Música Sintetizada
+          </button>
+        </div>
+      </div>
+
+    </aside>
   </main>
+
+  <!-- Hidden HTML5 Audio element for user-loaded MP3/WAV/MP4 -->
+  <audio id="customAudioEl" preload="auto"></audio>
 
   <script>
     // =========================================================================
-    // 1. 6K LANE DEFINITIONS (EXACT RHYTHM CAPTURE COLORS)
+    // 1. LANE & LEVEL DEFINITIONS
     // =========================================================================
-    const LANES = [
-      { key: 's', label: 'S', finger: 'Anular',  hand: 'Izq', color: '#ffffff', isBlue: false, freq: 220.00 }, // A3
-      { key: 'd', label: 'D', finger: 'Medio',   hand: 'Izq', color: '#38bdf8', isBlue: true,  freq: 261.63 }, // C4 (AZUL)
-      { key: 'f', label: 'F', finger: 'Índice',  hand: 'Izq', color: '#ffffff', isBlue: false, freq: 293.66 }, // D4
-      { key: 'j', label: 'J', finger: 'Índice',  hand: 'Der', color: '#ffffff', isBlue: false, freq: 329.63 }, // E4
-      { key: 'k', label: 'K', finger: 'Medio',   hand: 'Der', color: '#38bdf8', isBlue: true,  freq: 392.00 }, // G4 (AZUL)
-      { key: 'l', label: 'L', finger: 'Anular',  hand: 'Der', color: '#ffffff', isBlue: false, freq: 440.00 }  // A4
+    const ALL_LANES = [
+      { key: 's', label: 'S', finger: 'Anular Izq', freq: 220.00 }, // 0: A3
+      { key: 'd', label: 'D', finger: 'Medio Izq',  freq: 261.63 }, // 1: C4
+      { key: 'f', label: 'F', finger: 'Índice Izq', freq: 293.66 }, // 2: D4
+      { key: 'j', label: 'J', finger: 'Índice Der', freq: 329.63 }, // 3: E4
+      { key: 'k', label: 'K', finger: 'Medio Der',  freq: 392.00 }, // 4: G4
+      { key: 'l', label: 'L', finger: 'Anular Der', freq: 440.00 }  // 5: A4
     ];
 
-    // =========================================================================
-    // 2. EXACT TRANSCRIBED 6K EASY SEQUENCE FROM USER'S VIDEO (26 SECONDS)
-    // =========================================================================
-    const EXACT_CHART = [
-      // PARTE 1: Notas sueltas y escaleras (0.0s - 13.4s)
+    const LEVEL_INFO = {
+      1: {
+        name: 'Nivel 1: Memoria de Dedos (Básico)',
+        desc: 'Notas individuales lentas en orden para memorizar la posición de cada dedo sin mirar el teclado.'
+      },
+      2: {
+        name: 'Nivel 2: Alternancia y Cruces',
+        desc: 'Patrones alternando mano izquierda y derecha, escaleras y cruces rítmicos.'
+      },
+      3: {
+        name: 'Nivel 3: Notas Largas (Mantener)',
+        desc: 'Práctica dedicada a sostener barras largas hasta el final sin soltarlas antes.'
+      },
+      4: {
+        name: 'Nivel 4: Acordes y Dobles',
+        desc: 'Presionar 2 teclas simultáneas combinadas con notas simples para coordinar ambas manos.'
+      },
+      5: {
+        name: 'Nivel 5: Desafío Mixto Progresivo',
+        desc: 'Mezcla de notas simples, largas y acordes para ganar fluidez antes de la canción real.'
+      },
+      6: {
+        name: 'Nivel 6: Simulador 4K — Sad Love of the Moon (1:15)',
+        desc: '4 carriles (D,F,J,K) a 148 BPM: blancas en extremos, verdes en centro y largas rosadas/moradas.'
+      },
+      7: {
+        name: 'Nivel 7: Réplica Exacta 6K — Sad Love of the Moon',
+        desc: '6 carriles (S,D,F,J,K,L) exactos de tu video: blancas en S,F,J,L, azules en D y K, explosiones fuego.'
+      }
+    };
+
+    const BPM_SONG = 148;
+    const BEAT_SEC = 60 / BPM_SONG; // ~0.4054s
+
+    const L6_SECTIONS = {
+      all: { start: 0,  end: 75, label: 'Canción Completa (0:00 – 1:15)' },
+      s1:  { start: 0,  end: 18, label: 'Sección 1: Intro y Pulso Base (0:00 – 0:18)' },
+      s2:  { start: 18, end: 38, label: 'Sección 2: Notas Largas Encadenadas (0:18 – 0:38)' },
+      s3:  { start: 38, end: 58, label: 'Sección 3: Estribillo Rápido (0:38 – 0:58)' },
+      s4:  { start: 58, end: 75, label: 'Sección 4: Cierre Final (0:58 – 1:15)' }
+    };
+
+    const L7_SECTIONS = {
+      all: { start: 0.0,  end: 26.8, label: 'Secuencia Completa (0:00 – 0:26)' },
+      p1:  { start: 0.0,  end: 13.4, label: 'Parte 1: Intro y escaleras iniciales (0:00 – 0:13)' },
+      p2:  { start: 13.4, end: 20.6, label: 'Parte 2: Cambio de ritmo y notas alternas (0:13 – 0:20)' },
+      p3:  { start: 20.6, end: 26.8, label: 'Parte 3: Tramo del Game Over (S larga + J, K, L)' }
+    };
+
+    // Exact 6K EASY sequence transcribed from user's video
+    const L7_EXACT_CHART = [
+      // Parte 1: Intro y escaleras iniciales
       { t: 1.5, lane: 0, dur: 0 }, // S
       { t: 1.9, lane: 2, dur: 0 }, // F
       { t: 2.3, lane: 3, dur: 0 }, // J
@@ -405,19 +510,19 @@
       { t: 12.6, lane: 1, dur: 0 }, // D
       { t: 13.0, lane: 0, dur: 0 }, // S
 
-      // PARTE 2: Notas largas en K (azul) y S (blanca) + independencia de manos (13.4s - 20.6s)
+      // Parte 2: Cambio de ritmo y notas alternas + largas
       { t: 13.6, lane: 3, dur: 0 },   // J
-      { t: 14.2, lane: 4, dur: 1.8 }, // K LARGA (azul)
+      { t: 14.2, lane: 4, dur: 1.8 }, // K LARGA
       { t: 15.8, lane: 3, dur: 0 },   // J
       { t: 16.2, lane: 2, dur: 0 },   // F
-      { t: 16.6, lane: 0, dur: 1.5 }, // S LARGA (blanca)
-      { t: 17.7, lane: 4, dur: 0 },   // K (mientras sostienes S)
+      { t: 16.6, lane: 0, dur: 1.5 }, // S LARGA
+      { t: 17.7, lane: 4, dur: 0 },   // K
       { t: 18.1, lane: 3, dur: 0 },   // J
       { t: 18.5, lane: 2, dur: 0 },   // F
-      { t: 18.9, lane: 0, dur: 1.1 }, // S LARGA (blanca)
-      { t: 19.5, lane: 4, dur: 1.4 }, // K LARGA (azul, se cruza con S)
+      { t: 18.9, lane: 0, dur: 1.1 }, // S LARGA
+      { t: 19.5, lane: 4, dur: 1.4 }, // K LARGA
 
-      // PARTE 3: Tramo del Game Over - Escalera + S larga con J, K, L (20.6s - 26.2s)
+      // Parte 3: Tramo del Game Over (S larga + J, K, L)
       { t: 20.7, lane: 1, dur: 0 },   // D
       { t: 21.1, lane: 2, dur: 0 },   // F
       { t: 21.5, lane: 3, dur: 0 },   // J
@@ -425,29 +530,26 @@
       { t: 22.3, lane: 5, dur: 0 },   // L
       { t: 22.7, lane: 2, dur: 0 },   // F
       { t: 23.1, lane: 1, dur: 0 },   // D
-      { t: 23.5, lane: 0, dur: 1.8 }, // S LARGA (blanca - tramo del Game Over)
-      { t: 24.3, lane: 3, dur: 0 },   // J (mientras mantienes S)
-      { t: 24.7, lane: 4, dur: 0 },   // K (mientras mantienes S)
-      { t: 25.1, lane: 5, dur: 0 },   // L (mientras mantienes S)
+      { t: 23.5, lane: 0, dur: 1.8 }, // S LARGA
+      { t: 24.3, lane: 3, dur: 0 },   // J
+      { t: 24.7, lane: 4, dur: 0 },   // K
+      { t: 25.1, lane: 5, dur: 0 },   // L
       { t: 25.5, lane: 2, dur: 0 },   // F
       { t: 25.9, lane: 1, dur: 0 }    // D
     ];
 
-    const SECTIONS = {
-      all: { start: 0.0,  end: 26.8, tip: 'Secuencia exacta completa (0:00 – 0:26) transcrita de tu video en 6K EASY.' },
-      p1:  { start: 0.0,  end: 13.4, tip: 'Parte 1: Notas sueltas y escaleras. Concéntrate en ubicar D y K (azules) con tus dedos medios.' },
-      p2:  { start: 13.4, end: 20.6, tip: 'Parte 2: Notas largas en K (azul) y S (blanca) mientras tocas notas sueltas con la otra mano.' },
-      p3:  { start: 20.6, end: 26.8, tip: 'Parte 3 (Tramo del Game Over): Escalera D-F-J-K-L y luego mantén S larga mientras tocas J, K, L.' }
-    };
-
     // =========================================================================
-    // 3. GAME STATE
+    // 2. GAME STATE
     // =========================================================================
+    let currentLevel = 7;
+    let keyMode = 6; // 4 or 6
+    let activeLanes = [];
     let currentSection = 'all';
-    let speedMultiplier = 0.40;
+    let loopSection = false;
+
+    let speedMultiplier = 0.50;
     let scrollSpeed = 1.5;
     let waitMode = false;
-    let loopSection = false;
     let examMode = false;
 
     let isRunning = false;
@@ -461,7 +563,7 @@
     let lastTimestamp = 0;
 
     let notes = [];
-    let particles = []; // Orange/gold hit explosions
+    let particles = [];
 
     let score = 0;
     let perfectCount = 0;
@@ -471,16 +573,23 @@
     let maxCombo = 0;
     let health = 100;
 
-    // Audio
+    // Audio state
     let audioCtx = null;
+    let masterVolume = 0.65;
     let isMuted = false;
+    let lastScheduledStep = -1;
 
-    // Multi-key tracking
+    // Custom Audio state
+    const customAudioEl = document.getElementById('customAudioEl');
+    let hasCustomAudio = false;
+    let customAudioUrl = null;
+    let audioOffsetMs = 0;
+
     const pressedKeys = new Set();
 
     // Hit windows (in song-time seconds)
     const PERFECT_WIN = 0.085;
-    const GOOD_WIN = 0.18;
+    const GOOD_WIN = 0.175;
     const MISS_WIN = 0.22;
 
     // Canvas
@@ -490,7 +599,38 @@
     let canvasH = 0;
 
     // =========================================================================
-    // 4. WEB AUDIO API (SOFT MELODIC PIANO/SYNTH + MISS SFX)
+    // 3. COLOR THEME HELPER (4K vs 6K vs LEVEL 6 vs LEVEL 7)
+    // =========================================================================
+    function getLaneVisual(laneIdx) {
+      if (keyMode === 4) {
+        // 4K: D (0) & K (3) = White; F (1) & J (2) = Green
+        const isGreen = (laneIdx === 1 || laneIdx === 2);
+        return {
+          noteColor: isGreen ? '#22c55e' : '#f8fafc',
+          glowColor: isGreen ? '#22c55e' : '#ffffff',
+          holdStyle: 'pinkPurple',
+          tagText: isGreen ? 'VERDE' : 'BLANCA',
+          tagClass: isGreen ? 'bg-emerald-400 text-slate-950' : 'bg-slate-200 text-slate-900',
+          padClass: isGreen ? 'border-emerald-400/75 bg-emerald-950/40 text-emerald-200' : 'border-slate-500/70 bg-slate-900/75 text-white',
+          chipClass: isGreen ? 'bg-emerald-500/20 border-emerald-400/70 text-emerald-200' : 'bg-white/10 border-white/40 text-white'
+        };
+      } else {
+        // 6K: S(0), F(2), J(3), L(5) = White; D(1) & K(4) = Bright Blue
+        const isBlue = (laneIdx === 1 || laneIdx === 4);
+        return {
+          noteColor: isBlue ? '#38bdf8' : '#f8fafc',
+          glowColor: isBlue ? '#38bdf8' : '#ffffff',
+          holdStyle: isBlue ? 'blueTranslucent' : 'whiteTranslucent',
+          tagText: isBlue ? 'AZUL' : 'BLANCA',
+          tagClass: isBlue ? 'bg-sky-400 text-slate-950' : 'bg-slate-200 text-slate-900',
+          padClass: isBlue ? 'border-sky-400/80 bg-sky-950/45 text-sky-200' : 'border-slate-500/70 bg-slate-900/75 text-white',
+          chipClass: isBlue ? 'bg-sky-500/20 border-sky-400/70 text-sky-200' : 'bg-white/10 border-white/40 text-white'
+        };
+      }
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO ENGINE (EUROBEAT / J-POP MELANCHOLIC-ENERGETIC SYNTH)
     // =========================================================================
     function initAudio() {
       if (!audioCtx) {
@@ -502,163 +642,420 @@
       }
     }
 
+    function setVolume(val) {
+      masterVolume = parseFloat(val);
+      customAudioEl.volume = isMuted ? 0 : masterVolume;
+      if (masterVolume > 0 && isMuted) {
+        isMuted = false;
+        document.getElementById('muteBtn').textContent = '🔊';
+      }
+    }
+
     function toggleMute() {
       isMuted = !isMuted;
       document.getElementById('muteBtn').textContent = isMuted ? '🔇' : '🔊';
+      customAudioEl.volume = isMuted ? 0 : masterVolume;
     }
 
-    function playNoteSound(freq, isHold = false) {
-      if (isMuted || !audioCtx) return;
-      try {
-        const now = audioCtx.currentTime;
-        const osc1 = audioCtx.createOscillator();
-        const osc2 = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-
-        osc1.type = 'triangle';
-        osc2.type = 'sine';
-        osc1.frequency.setValueAtTime(freq, now);
-        osc2.frequency.setValueAtTime(freq * 2, now);
-
-        const dur = isHold ? 0.36 : 0.18;
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.16, now + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-        osc1.connect(gain);
-        osc2.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        osc1.start(now);
-        osc2.start(now);
-        osc1.stop(now + dur + 0.02);
-        osc2.stop(now + dur + 0.02);
-      } catch (e) {}
+    function getGain() {
+      return isMuted ? 0 : masterVolume;
     }
 
-    function playMissSound() {
-      if (isMuted || !audioCtx) return;
+    // 8-bar Eurobeat/J-Pop progression: Am - F - C - G | Dm - Am - E7 - Am
+    const CHORDS = [
+      { root: 110.00, notes: [220.00, 261.63, 329.63] }, // Am
+      { root: 87.31,  notes: [174.61, 220.00, 261.63] }, // F
+      { root: 130.81, notes: [261.63, 329.63, 392.00] }, // C
+      { root: 98.00,  notes: [196.00, 246.94, 293.66] }, // G
+      { root: 146.83, notes: [293.66, 349.23, 440.00] }, // Dm
+      { root: 110.00, notes: [220.00, 261.63, 329.63] }, // Am
+      { root: 82.41,  notes: [164.81, 207.65, 293.66] }, // E7
+      { root: 110.00, notes: [220.00, 261.63, 329.63] }  // Am
+    ];
+
+    // Melancholic-energetic lead melody (eighth-note steps)
+    const LEAD_MELODY = [
+      659.25, 0, 587.33, 523.25, 440.00, 0, 523.25, 587.33,
+      523.25, 0, 440.00, 349.23, 440.00, 0, 523.25, 0,
+      523.25, 587.33, 659.25, 0, 783.99, 659.25, 587.33, 523.25,
+      587.33, 0, 493.88, 392.00, 493.88, 587.33, 659.25, 0,
+      587.33, 0, 659.25, 698.46, 587.33, 0, 523.25, 440.00,
+      523.25, 0, 440.00, 329.63, 440.00, 523.25, 587.33, 0,
+      659.25, 622.25, 659.25, 830.61, 659.25, 0, 587.33, 493.88,
+      440.00, 0, 523.25, 659.25, 880.00, 0, 0, 0
+    ];
+
+    // Triggered every eighth-note step (2 steps per beat)
+    function playSynthStep(stepIndex) {
+      if (hasCustomAudio) return; // Mute synth when custom audio is loaded
+      const vol = getGain();
+      if (vol <= 0 || !audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const stepDur = (BEAT_SEC / 2) / speedMultiplier;
+      const stepInBar = stepIndex % 8;
+      const chord = CHORDS[Math.floor(stepIndex / 8) % CHORDS.length];
+
+      // 1. Eurobeat Kick on every beat (steps 0, 2, 4, 6)
+      if (stepInBar % 2 === 0) {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(125, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.085);
+        g.gain.setValueAtTime(0.22 * vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.11);
+      }
+
+      // 2. Snare / Clap on beats 2 & 4 (steps 2, 6)
+      if (stepInBar === 2 || stepInBar === 6) {
+        const bufSize = Math.floor(audioCtx.sampleRate * 0.08);
+        const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buf;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.setValueAtTime(1100, now);
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.09 * vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        noise.connect(filter);
+        filter.connect(g);
+        g.connect(audioCtx.destination);
+        noise.start(now);
+      }
+
+      // 3. Off-beat Hi-Hat (steps 1, 3, 5, 7)
+      if (stepInBar % 2 === 1) {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(4200, now);
+        g.gain.setValueAtTime(0.025 * vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.035);
+      }
+
+      // 4. Octave Arpeggiated Bass (classic Eurobeat)
+      const bassOsc = audioCtx.createOscillator();
+      const bassFilter = audioCtx.createBiquadFilter();
+      const bassGain = audioCtx.createGain();
+      bassOsc.type = 'sawtooth';
+      const bassFreq = (stepInBar % 2 === 0) ? chord.root : chord.root * 2;
+      bassOsc.frequency.setValueAtTime(bassFreq, now);
+      bassFilter.type = 'lowpass';
+      bassFilter.frequency.setValueAtTime(520, now);
+      bassGain.gain.setValueAtTime(0.11 * vol, now);
+      bassGain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(0.25, stepDur * 0.9));
+      bassOsc.connect(bassFilter);
+      bassFilter.connect(bassGain);
+      bassGain.connect(audioCtx.destination);
+      bassOsc.start(now);
+      bassOsc.stop(now + Math.min(0.28, stepDur * 0.95));
+
+      // 5. Rhythmic Piano Chords (on steps 0, 3, 6)
+      if (stepInBar === 0 || stepInBar === 3 || stepInBar === 6) {
+        chord.notes.forEach(freq => {
+          const pOsc = audioCtx.createOscillator();
+          const pGain = audioCtx.createGain();
+          pOsc.type = 'triangle';
+          pOsc.frequency.setValueAtTime(freq, now);
+          pGain.gain.setValueAtTime(0.001, now);
+          pGain.gain.linearRampToValueAtTime(0.045 * vol, now + 0.012);
+          pGain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(0.65, stepDur * 2.4));
+          pOsc.connect(pGain);
+          pGain.connect(audioCtx.destination);
+          pOsc.start(now);
+          pOsc.stop(now + Math.min(0.7, stepDur * 2.5));
+        });
+      }
+
+      // 6. Melodic Lead Synth
+      const melFreq = LEAD_MELODY[stepIndex % LEAD_MELODY.length];
+      if (melFreq > 0) {
+        const lOsc = audioCtx.createOscillator();
+        const lFilter = audioCtx.createBiquadFilter();
+        const lGain = audioCtx.createGain();
+        lOsc.type = 'sawtooth';
+        lOsc.frequency.setValueAtTime(melFreq, now);
+        lFilter.type = 'lowpass';
+        lFilter.frequency.setValueAtTime(2100, now);
+        lGain.gain.setValueAtTime(0.001, now);
+        lGain.gain.linearRampToValueAtTime(0.055 * vol, now + 0.015);
+        lGain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(0.5, stepDur * 1.4));
+        lOsc.connect(lFilter);
+        lFilter.connect(lGain);
+        lGain.connect(audioCtx.destination);
+        lOsc.start(now);
+        lOsc.stop(now + Math.min(0.55, stepDur * 1.5));
+      }
+    }
+
+    function playHitSfx(freq) {
+      const vol = getGain();
+      if (vol <= 0 || !audioCtx) return;
       try {
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(125, now);
-        osc.frequency.linearRampToValueAtTime(70, now + 0.14);
-        gain.gain.setValueAtTime(0.08, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq * 2, now);
+        g.gain.setValueAtTime(0.1 * vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
         osc.start(now);
-        osc.stop(now + 0.16);
+        osc.stop(now + 0.1);
+      } catch (e) {}
+    }
+
+    function playMissSfx() {
+      const vol = getGain();
+      if (vol <= 0 || !audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(115, now);
+        osc.frequency.linearRampToValueAtTime(70, now + 0.12);
+        g.gain.setValueAtTime(0.07 * vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.14);
       } catch (e) {}
     }
 
     // =========================================================================
-    // 5. PARTICLES (ORANGE/GOLD HIT EXPLOSIONS)
+    // 5. CUSTOM AUDIO LOADER (MP3 / WAV / MP4)
     // =========================================================================
-    function spawnHitExplosion(laneIdx, count = 14) {
-      const p = projectHighway(1.0, laneIdx + 0.5, 6);
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-        const speed = 1.6 + Math.random() * 3.8;
-        particles.push({
-          x: p.x + (Math.random() - 0.5) * p.laneW * 0.5,
-          y: p.y + (Math.random() - 0.5) * 8,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.2,
-          radius: 2.5 + Math.random() * 4.5,
-          life: 1.0,
-          decay: 0.035 + Math.random() * 0.03,
-          color: Math.random() > 0.35 ? '#fb923c' : '#fde047'
-        });
+    function loadCustomAudio(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
+      customAudioUrl = URL.createObjectURL(file);
+      customAudioEl.src = customAudioUrl;
+      customAudioEl.volume = isMuted ? 0 : masterVolume;
+      customAudioEl.playbackRate = speedMultiplier;
+      hasCustomAudio = true;
+
+      document.getElementById('audioSourceBadge').textContent = 'Audio Propio';
+      document.getElementById('audioSourceBadge').className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+      document.getElementById('customAudioName').textContent = `Archivo: ${file.name}`;
+      document.getElementById('customAudioControls').classList.remove('hidden');
+    }
+
+    function setAudioOffset(val) {
+      audioOffsetMs = parseInt(val, 10);
+      document.getElementById('offsetBadge').textContent = `${audioOffsetMs > 0 ? '+' : ''}${audioOffsetMs} ms`;
+    }
+
+    function clearCustomAudio() {
+      customAudioEl.pause();
+      customAudioEl.src = '';
+      if (customAudioUrl) {
+        URL.revokeObjectURL(customAudioUrl);
+        customAudioUrl = null;
+      }
+      hasCustomAudio = false;
+      document.getElementById('customAudioInput').value = '';
+      document.getElementById('audioSourceBadge').textContent = 'Sintetizador';
+      document.getElementById('audioSourceBadge').className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-200 border border-violet-500/30';
+      document.getElementById('customAudioControls').classList.add('hidden');
+    }
+
+    function syncCustomAudio(forceSeek = false) {
+      if (!hasCustomAudio) return;
+      customAudioEl.playbackRate = speedMultiplier;
+      customAudioEl.volume = isMuted ? 0 : masterVolume;
+
+      if (!isRunning || isPaused || isWaitingForInput) {
+        if (!customAudioEl.paused) customAudioEl.pause();
+        return;
+      }
+
+      const targetSec = Math.max(0, songTime + audioOffsetMs / 1000);
+      if (forceSeek || Math.abs(customAudioEl.currentTime - targetSec) > 0.25) {
+        if (!isNaN(customAudioEl.duration) && targetSec < customAudioEl.duration) {
+          customAudioEl.currentTime = targetSec;
+        }
+      }
+      if (customAudioEl.paused && songTime >= 0) {
+        customAudioEl.play().catch(() => {});
       }
     }
 
     // =========================================================================
-    // 6. CHART & SEQUENCE GUIDE
+    // 6. CHART GENERATORS (LEVELS 1 TO 7)
     // =========================================================================
-    function buildActiveNotes() {
-      const sec = SECTIONS[currentSection];
-      sectionStartTime = sec.start;
-      sectionEndTime = sec.end;
+    function generateLevel6Chart() {
+      const list = [];
+      const b = BEAT_SEC;
+      const add = (lane, time, duration = 0) => {
+        if (time > 74.2) return;
+        list.push({ lane, time, duration, hit: false, holding: false, completed: false, missed: false });
+      };
 
-      return EXACT_CHART
-        .filter(n => n.t >= sec.start && n.t < sec.end)
-        .map((n, idx) => ({
-          id: idx,
-          time: n.t,
-          lane: n.lane,
-          duration: n.dur,
-          hit: false,
-          holding: false,
-          completed: false,
-          missed: false
-        }));
-    }
+      // Sección 1 (0:00 – 0:18): Intro y Pulso Base
+      let t = 1.6;
+      const s1Pats = [[0, 1, 2, 3], [3, 2, 1, 0], [0, 2, 1, 3], [1, 2, 1, 2], [0, 1, 2, 3, 2, 1]];
+      let idx = 0;
+      while (t < 17.4) {
+        s1Pats[idx % s1Pats.length].forEach(l => {
+          if (t < 17.4) { add(l, t, 0); t += b * 0.75; }
+        });
+        t += b * 0.5;
+        idx++;
+      }
 
-    function renderSequenceGuide() {
-      const container = document.getElementById('sequenceGuide');
-      container.innerHTML = '';
+      // Sección 2 (0:18 – 0:38): Notas Largas Encadenadas
+      t = 18.2;
+      const holdOrder = [2, 3, 1, 0, 2, 1, 3, 0];
+      let hIdx = 0;
+      while (t < 37.2) {
+        const hl = holdOrder[hIdx % holdOrder.length];
+        add(hl, t, b * 2.5);
+        const other = hl >= 2 ? (hIdx % 2) : (2 + (hIdx % 2));
+        add(other, t + b * 1.25, 0);
+        t += b * 3.25;
+        hIdx++;
+      }
 
-      notes.forEach((n, idx) => {
-        const lane = LANES[n.lane];
-        const chip = document.createElement('span');
-        chip.id = `seq-chip-${idx}`;
-        const baseColor = lane.isBlue
-          ? 'bg-sky-500/25 text-sky-200 border-sky-400/70'
-          : 'bg-white/15 text-white border-white/50';
-        const holdLabel = n.duration > 0 ? '━' : '';
-        chip.className = `seq-chip px-2 py-0.5 rounded-lg text-[11px] font-black border ${baseColor}`;
-        chip.textContent = `${lane.label}${holdLabel}`;
-        chip.title = `${lane.label} (${lane.finger} ${lane.hand})${n.duration > 0 ? ' — MANTENER' : ''}`;
-        container.appendChild(chip);
-      });
-    }
-
-    function updateSequenceHighlight() {
-      let currentIdx = notes.findIndex(n => !n.completed && !n.missed);
-      notes.forEach((n, idx) => {
-        const el = document.getElementById(`seq-chip-${idx}`);
-        if (!el) return;
-        el.classList.remove('current', 'done');
-        if (n.completed || n.missed) {
-          el.classList.add('done');
-        } else if (idx === currentIdx) {
-          el.classList.add('current');
-          el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      // Sección 3 (0:38 – 0:58): Estribillo Rápido
+      t = 38.2;
+      let cIdx = 0;
+      while (t < 57.2) {
+        if (cIdx % 3 === 0) {
+          add(1, t, 0); add(2, t, 0); t += b;
+          add(0, t, 0); add(3, t, 0); t += b;
+          add(1, t, 0); add(2, t, 0); t += b * 1.25;
+        } else {
+          const hl = (cIdx % 2 === 1) ? 3 : 0;
+          const taps = hl === 3 ? [0, 1, 0] : [3, 2, 3];
+          add(hl, t, b * 2.8);
+          add(taps[0], t + b * 0.75, 0);
+          add(taps[1], t + b * 1.50, 0);
+          add(taps[2], t + b * 2.25, 0);
+          t += b * 3.5;
         }
-      });
+        cIdx++;
+      }
+
+      // Sección 4 (0:58 – 1:15): Cierre Final
+      t = 58.2;
+      const bursts = [[0, 1, 2, 3, 2, 1], [3, 2, 1, 0, 1, 2], [1, 2, 0, 3, 1, 2]];
+      let bIdx = 0;
+      while (t < 69.5) {
+        bursts[bIdx % bursts.length].forEach(l => {
+          if (t < 69.5) { add(l, t, 0); t += b * 0.65; }
+        });
+        t += b * 0.6;
+        bIdx++;
+      }
+      add(1, 70.0, b * 2.2); add(2, 70.0, b * 2.2);
+      add(0, 71.8, b * 4.5); add(3, 71.8, b * 4.5);
+
+      return list.sort((a, z) => a.time - z.time);
+    }
+
+    function buildChartForCurrentLevel() {
+      const list = [];
+      const add = (lane, time, duration = 0) => {
+        list.push({ lane, time, duration, hit: false, holding: false, completed: false, missed: false });
+      };
+
+      if (currentLevel === 6) {
+        const full = generateLevel6Chart();
+        const sec = L6_SECTIONS[currentSection] || L6_SECTIONS.all;
+        sectionStartTime = sec.start;
+        sectionEndTime = sec.end;
+        return currentSection === 'all' ? full : full.filter(n => n.time >= sec.start && n.time < sec.end - 0.1);
+      }
+
+      if (currentLevel === 7) {
+        const sec = L7_SECTIONS[currentSection] || L7_SECTIONS.all;
+        sectionStartTime = sec.start;
+        sectionEndTime = sec.end;
+        return L7_EXACT_CHART
+          .filter(n => n.t >= sec.start && n.t < sec.end)
+          .map(n => ({ lane: n.lane, time: n.t, duration: n.dur, hit: false, holding: false, completed: false, missed: false }));
+      }
+
+      // Levels 1 to 5 (Adaptable to 4K or 6K)
+      let t = 1.5;
+      if (currentLevel === 1) {
+        const seq = keyMode === 4
+          ? [0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 3, 2, 1, 0, 1, 2]
+          : [0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0, 1, 2, 3, 4, 5];
+        seq.forEach(l => { add(l, t, 0); t += 0.95; });
+      } else if (currentLevel === 2) {
+        const seq = keyMode === 4
+          ? [1, 2, 1, 2, 0, 3, 0, 3, 0, 1, 2, 3, 3, 2, 1, 0, 1, 3, 0, 2]
+          : [2, 3, 2, 3, 1, 4, 1, 4, 0, 5, 0, 5, 0, 1, 2, 3, 4, 5, 4, 2, 3, 1];
+        seq.forEach(l => { add(l, t, 0); t += 0.55; });
+      } else if (currentLevel === 3) {
+        const seq = keyMode === 4 ? [0, 1, 2, 3, 2, 0, 3, 1] : [0, 1, 2, 3, 4, 5, 0, 4];
+        seq.forEach(l => { add(l, t, 1.2); t += 1.9; });
+      } else if (currentLevel === 4) {
+        const pairs = keyMode === 4
+          ? [[1, 2], [0], [0, 3], [2], [1, 2], [3], [0, 2], [1, 3], [0, 3], [1, 2]]
+          : [[2, 3], [0], [1, 4], [5], [0, 5], [2], [1, 3], [2, 4], [0, 3], [1, 4]];
+        pairs.forEach(p => { p.forEach(l => add(l, t, 0)); t += 0.85; });
+      } else if (currentLevel === 5) {
+        const m = keyMode;
+        add(0, t, 0); t += 0.5;
+        add(m - 1, t, 0); t += 0.5;
+        add(1, t, 1.1); add(m - 2, t + 0.55, 0); t += 1.6;
+        add(0, t, 0); add(m - 1, t, 0); t += 0.8;
+        for (let i = 0; i < m; i++) { add(i, t, 0); t += 0.42; }
+        t += 0.4;
+        add(0, t, 1.3); add(m - 1, t + 0.45, 0); add(m - 2, t + 0.9, 0); t += 1.8;
+        add(1, t, 0); add(m - 2, t, 0); t += 0.8;
+      }
+
+      sectionStartTime = 0;
+      sectionEndTime = list.length > 0 ? Math.max(...list.map(n => n.time + n.duration)) + 1.2 : 10;
+      return list.sort((a, z) => a.time - z.time);
     }
 
     // =========================================================================
-    // 7. VISUAL 6K KEYBOARD & UI CONTROLS
+    // 7. UI UPDATES, LIVE QUEUE & FINGER GUIDE
     // =========================================================================
+    function updateActiveLanes() {
+      activeLanes = keyMode === 4 ? ALL_LANES.slice(1, 5) : ALL_LANES.slice(0, 6);
+      document.getElementById('modeBadgeStage').textContent = `${keyMode}K`;
+      renderFingerGuide();
+    }
+
     function renderFingerGuide() {
       const container = document.getElementById('fingerGuide');
+      container.className = `grid gap-1.5 w-full ${keyMode === 4 ? 'grid-cols-4' : 'grid-cols-6'}`;
       container.innerHTML = '';
 
-      LANES.forEach((lane, idx) => {
+      activeLanes.forEach((lane, idx) => {
+        const vis = getLaneVisual(idx);
         const pad = document.createElement('button');
         pad.id = `pad-${idx}`;
         pad.type = 'button';
-
-        const colorClasses = lane.isBlue
-          ? 'border-sky-400/80 bg-sky-950/50 text-sky-200'
-          : 'border-slate-500/70 bg-slate-900/75 text-white';
-
-        const badgeColor = lane.isBlue
-          ? 'bg-sky-400 text-slate-950'
-          : 'bg-slate-200 text-slate-900';
-
-        pad.className = `key-pad rounded-2xl py-2.5 px-1 flex flex-col items-center justify-center border-2 cursor-pointer focus:outline-none relative ${colorClasses}`;
+        pad.className = `key-pad rounded-2xl py-2 px-1 flex flex-col items-center justify-center border-2 cursor-pointer focus:outline-none relative ${vis.padClass}`;
         pad.innerHTML = `
-          <span class="text-lg sm:text-2xl font-black leading-none mb-0.5">${lane.label}</span>
-          <span class="text-[9px] sm:text-[11px] font-semibold opacity-90 leading-tight">${lane.finger}</span>
-          <span class="mt-1 px-1.5 py-0.2 rounded text-[8px] font-extrabold uppercase tracking-wider ${badgeColor}">
-            ${lane.isBlue ? 'AZUL' : 'BLANCA'}
+          <span class="text-base sm:text-xl font-black leading-none mb-0.5">${lane.label}</span>
+          <span class="text-[9px] sm:text-[10px] font-semibold opacity-85 leading-tight">${lane.finger}</span>
+          <span class="mt-0.5 px-1.5 rounded text-[8px] font-extrabold uppercase tracking-wider ${vis.tagClass}">
+            ${vis.tagText}
           </span>
-          <span id="hold-tag-${idx}" class="hidden absolute -top-2.5 px-1.5 py-0.5 rounded-full bg-orange-400 text-slate-950 text-[9px] font-black tracking-wider shadow">MANTÉN</span>
+          <span id="hold-tag-${idx}" class="hidden absolute -top-2.5 px-1.5 py-0.5 rounded-full bg-orange-400 text-slate-950 text-[8px] font-black tracking-wider shadow">MANTÉN</span>
         `;
 
         pad.addEventListener('pointerdown', (e) => { e.preventDefault(); handleKeyPress(lane.key); });
@@ -668,29 +1065,134 @@
       });
     }
 
-    function changeSection(val) {
-      currentSection = val;
-      document.getElementById('sectionTip').textContent = SECTIONS[val].tip;
+    function updateLiveQueue() {
+      const container = document.getElementById('liveQueueContainer');
+      const upcoming = notes.filter(n => !n.completed && !n.missed).slice(0, 10);
+
+      if (upcoming.length === 0) {
+        container.innerHTML = `<div class="text-xs text-slate-400 text-center py-8">¡Todas las notas completadas!</div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      upcoming.forEach((n, i) => {
+        const lane = activeLanes[n.lane];
+        const vis = getLaneVisual(n.lane);
+        const isCurrent = (i === 0);
+
+        const row = document.createElement('div');
+        row.className = `queue-item flex items-center justify-between px-2.5 py-1.5 rounded-xl border ${vis.chipClass} ${isCurrent ? 'current' : ''}`;
+        row.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-slate-950/60 flex items-center justify-center font-black text-xs">${lane.label}</span>
+            <div class="leading-tight">
+              <div class="text-[11px] font-bold">${lane.finger}</div>
+              <div class="text-[9px] opacity-75">${vis.tagText}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1">
+            ${n.duration > 0 ? '<span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black">MANTENER</span>' : ''}
+            ${isCurrent ? '<span class="text-amber-300 text-xs font-black">◀</span>' : ''}
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function populateSectionDropdown() {
+      const box = document.getElementById('sectionBox');
+      const sel = document.getElementById('sectionSelect');
+      if (currentLevel === 6 || currentLevel === 7) {
+        box.classList.remove('hidden');
+        const map = currentLevel === 6 ? L6_SECTIONS : L7_SECTIONS;
+        sel.innerHTML = '';
+        Object.entries(map).forEach(([k, v]) => {
+          const opt = document.createElement('option');
+          opt.value = k;
+          opt.textContent = v.label;
+          sel.appendChild(opt);
+        });
+        currentSection = 'all';
+        sel.value = 'all';
+      } else {
+        box.classList.add('hidden');
+        currentSection = 'all';
+      }
+    }
+
+    function updateKeyModeButtons() {
+      const locked = (currentLevel === 6 || currentLevel === 7);
+      const badge = document.getElementById('keyModeLockBadge');
+      const b4 = document.getElementById('btn4K');
+      const b6 = document.getElementById('btn6K');
+
+      if (locked) {
+        badge.classList.remove('hidden');
+        badge.textContent = currentLevel === 6 ? 'Fijo 4K' : 'Fijo 6K';
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      b4.disabled = locked && currentLevel === 7;
+      b6.disabled = locked && currentLevel === 6;
+
+      b4.className = keyMode === 4
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white border border-sky-400'
+        : `px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-400 border border-slate-700 ${b4.disabled ? 'opacity-35 cursor-not-allowed' : 'hover:text-white'}`;
+      b6.className = keyMode === 6
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white border border-sky-400'
+        : `px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-400 border border-slate-700 ${b6.disabled ? 'opacity-35 cursor-not-allowed' : 'hover:text-white'}`;
+    }
+
+    function changeLevel(val) {
+      currentLevel = parseInt(val, 10);
+      document.getElementById('levelSelect').value = String(currentLevel);
+      document.getElementById('levelDesc').textContent = LEVEL_INFO[currentLevel].desc;
+
+      if (currentLevel === 6) keyMode = 4;
+      if (currentLevel === 7) keyMode = 6;
+
+      updateKeyModeButtons();
+      populateSectionDropdown();
+      updateActiveLanes();
       resetState(true);
     }
 
+    function setKeyMode(mode) {
+      if (currentLevel === 6 || currentLevel === 7) return;
+      keyMode = mode;
+      updateKeyModeButtons();
+      updateActiveLanes();
+      resetState(true);
+    }
+
+    function changeSection(val) {
+      currentSection = val;
+      resetState(true);
+    }
+
+    function toggleLoop(checked) {
+      loopSection = checked;
+    }
+
     function setSpeed(val) {
-      speedMultiplier = parseFloat(val);
-      const labelMap = { 0.25: 'Ultra Lento', 0.4: 'Muy lento', 0.55: 'Lento', 0.7: 'Intermedio', 0.85: 'Casi real', 1: 'Real' };
-      document.getElementById('speedBadge').textContent = `${speedMultiplier.toFixed(2)}x (${labelMap[speedMultiplier] || ''})`;
+      speedMultiplier = Math.max(0.25, Math.min(1.25, parseFloat(val)));
+      document.getElementById('speedSlider').value = speedMultiplier;
+      document.getElementById('speedBadge').textContent = `${speedMultiplier.toFixed(2)}x`;
+      if (hasCustomAudio) customAudioEl.playbackRate = speedMultiplier;
 
       document.querySelectorAll('.speed-btn').forEach(btn => {
         const s = parseFloat(btn.dataset.speed);
         if (Math.abs(s - speedMultiplier) < 0.01) {
-          btn.className = 'speed-btn py-1.5 rounded-lg text-[11px] font-bold border bg-sky-600 border-sky-400 text-white shadow shadow-sky-600/30';
+          btn.className = 'speed-btn py-1 rounded-lg text-[10px] font-bold border bg-sky-600 border-sky-400 text-white';
         } else {
-          btn.className = 'speed-btn py-1.5 rounded-lg text-[11px] font-bold border bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700';
+          btn.className = 'speed-btn py-1 rounded-lg text-[10px] font-bold border bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700';
         }
       });
     }
 
     function setScrollSpeed(val) {
-      scrollSpeed = Math.max(1.0, Math.min(2.5, Math.round(val * 10) / 10));
+      scrollSpeed = Math.max(0.6, Math.min(2.5, Math.round(val * 10) / 10));
       document.getElementById('scrollSlider').value = scrollSpeed;
       document.getElementById('scrollBadge').textContent = `${scrollSpeed.toFixed(1)}x`;
     }
@@ -701,11 +1203,8 @@
         isWaitingForInput = false;
         waitingNotes = [];
         updateWaitUI();
+        syncCustomAudio(true);
       }
-    }
-
-    function toggleLoop(enabled) {
-      loopSection = enabled;
     }
 
     function toggleExamMode(enabled) {
@@ -726,6 +1225,7 @@
       const pct = total > 0 ? (elapsed / total) * 100 : 0;
       document.getElementById('songProgressBar').style.width = `${pct}%`;
       document.getElementById('timeDisplay').textContent = `${formatTime(songTime)} / ${formatTime(sectionEndTime)}`;
+      document.getElementById('stageStatusLabel').textContent = LEVEL_INFO[currentLevel].name;
     }
 
     function updateStatsUI() {
@@ -743,22 +1243,22 @@
     function showJudgment(text, colorClass) {
       const container = document.getElementById('judgeContainer');
       const el = document.createElement('div');
-      el.className = `judge-anim absolute left-1/2 top-[50%] text-2xl sm:text-3xl font-black tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] ${colorClass}`;
+      el.className = `judge-anim absolute left-1/2 top-[48%] text-2xl sm:text-3xl font-black tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] ${colorClass}`;
       el.textContent = text;
       container.appendChild(el);
-      setTimeout(() => el.remove(), 540);
+      setTimeout(() => el.remove(), 520);
     }
 
     function updateWaitUI() {
       const banner = document.getElementById('waitBanner');
       const keyText = document.getElementById('waitKeyText');
-      LANES.forEach((_, idx) => {
+      activeLanes.forEach((_, idx) => {
         const pad = document.getElementById(`pad-${idx}`);
         if (pad) pad.classList.remove('waiting-hint');
       });
 
       if (isWaitingForInput && waitingNotes.length > 0) {
-        keyText.textContent = waitingNotes.map(n => LANES[n.lane].label).join(' + ');
+        keyText.textContent = waitingNotes.map(n => activeLanes[n.lane].label).join(' + ');
         banner.classList.remove('hidden');
         waitingNotes.forEach(n => {
           const pad = document.getElementById(`pad-${n.lane}`);
@@ -770,7 +1270,7 @@
     }
 
     function updateHoldPadIndicators() {
-      LANES.forEach((_, idx) => {
+      activeLanes.forEach((_, idx) => {
         const isHoldingLane = notes.some(n => n.lane === idx && n.holding && !n.completed);
         const pad = document.getElementById(`pad-${idx}`);
         const tag = document.getElementById(`hold-tag-${idx}`);
@@ -795,8 +1295,11 @@
       isWaitingForInput = false;
       waitingNotes = [];
       particles = [];
-      notes = buildActiveNotes();
+      notes = buildChartForCurrentLevel();
       songTime = Math.max(0, sectionStartTime - 0.8);
+      lastScheduledStep = Math.floor(songTime / (BEAT_SEC / 2));
+
+      if (hasCustomAudio) customAudioEl.pause();
 
       score = 0;
       perfectCount = 0;
@@ -806,8 +1309,7 @@
       maxCombo = 0;
       health = 100;
 
-      renderSequenceGuide();
-      updateSequenceHighlight();
+      updateLiveQueue();
       updateStatsUI();
       updateProgressUI();
       updateWaitUI();
@@ -818,12 +1320,14 @@
       document.getElementById('resultsGrid').classList.add('hidden');
       document.getElementById('recommendationBox').classList.add('hidden');
       document.getElementById('btnRetryOverlay').classList.add('hidden');
+      document.getElementById('btnNextLevelOverlay').classList.add('hidden');
+      document.getElementById('btnPrimaryOverlay').classList.remove('hidden');
 
       if (showOverlay) {
-        document.getElementById('overlayIcon').textContent = '🎹';
-        document.getElementById('overlayTitle').textContent = 'Sad Love on the Moon (6K EASY)';
+        document.getElementById('overlayIcon').textContent = currentLevel >= 6 ? '🌙' : '🎹';
+        document.getElementById('overlayTitle').textContent = LEVEL_INFO[currentLevel].name;
         document.getElementById('overlaySubtitle').innerHTML =
-          `Velocidad actual: <strong>${speedMultiplier.toFixed(2)}x</strong>. Dedos medios (<strong class="text-sky-400">D</strong> y <strong class="text-sky-400">K</strong>) = <strong>AZULES</strong>.`;
+          `${LEVEL_INFO[currentLevel].desc}<br><span class="text-sky-300 font-semibold">Velocidad: ${speedMultiplier.toFixed(2)}x · Modo: ${keyMode}K</span>`;
         overlay.classList.remove('hidden');
       }
     }
@@ -832,13 +1336,13 @@
       const btn = document.getElementById('btnStart');
       if (isRunning && !isPaused) {
         btn.innerHTML = '<span>⏸</span> Pausar';
-        btn.className = 'col-span-2 py-2.5 px-4 rounded-2xl font-bold text-sm bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg transition active:scale-95 flex items-center justify-center gap-2';
+        btn.className = 'col-span-2 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg transition active:scale-95 flex items-center justify-center gap-1.5';
       } else if (isPaused) {
-        btn.innerHTML = '<span>▶</span> Continuar';
-        btn.className = 'col-span-2 py-2.5 px-4 rounded-2xl font-bold text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg transition active:scale-95 flex items-center justify-center gap-2';
+        btn.innerHTML = '<span>▶</span> Reanudar';
+        btn.className = 'col-span-2 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg transition active:scale-95 flex items-center justify-center gap-1.5';
       } else {
         btn.innerHTML = '<span>▶</span> Iniciar';
-        btn.className = 'col-span-2 py-2.5 px-4 rounded-2xl font-bold text-sm bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-lg shadow-sky-600/30 transition active:scale-95 flex items-center justify-center gap-2';
+        btn.className = 'col-span-2 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-lg shadow-sky-600/25 transition active:scale-95 flex items-center justify-center gap-1.5';
       }
     }
 
@@ -851,9 +1355,11 @@
         isPaused = false;
         overlay.classList.add('hidden');
         lastTimestamp = performance.now();
+        syncCustomAudio(true);
       } else {
         isPaused = !isPaused;
         if (!isPaused) lastTimestamp = performance.now();
+        syncCustomAudio(false);
       }
       updateStartButton();
     }
@@ -865,12 +1371,20 @@
       isPaused = false;
       document.getElementById('stageOverlay').classList.add('hidden');
       lastTimestamp = performance.now();
+      syncCustomAudio(true);
       updateStartButton();
+    }
+
+    function goToNextLevel() {
+      if (currentLevel < 7) {
+        changeLevel(currentLevel + 1);
+      }
     }
 
     function showEndScreen(isGameOver = false) {
       isRunning = false;
       isPaused = false;
+      if (hasCustomAudio) customAudioEl.pause();
       updateStartButton();
       updateHoldPadIndicators();
 
@@ -883,7 +1397,14 @@
       document.getElementById('resAcc').textContent = `${acc}%`;
       document.getElementById('resultsGrid').classList.remove('hidden');
       document.getElementById('resultsGrid').classList.add('grid');
+
+      document.getElementById('btnPrimaryOverlay').classList.add('hidden');
       document.getElementById('btnRetryOverlay').classList.remove('hidden');
+      if (!isGameOver && currentLevel < 7) {
+        document.getElementById('btnNextLevelOverlay').classList.remove('hidden');
+      } else {
+        document.getElementById('btnNextLevelOverlay').classList.add('hidden');
+      }
 
       const recBox = document.getElementById('recommendationBox');
       recBox.classList.remove('hidden');
@@ -891,19 +1412,22 @@
       if (isGameOver) {
         document.getElementById('overlayIcon').textContent = '💀';
         document.getElementById('overlayTitle').textContent = 'Game Over';
-        document.getElementById('overlaySubtitle').textContent = 'Tu barra de vida llegó a 0% en Modo Parcial.';
-        recBox.textContent = 'Consejo: Practica la Parte 3 con Bucle a 0.40x hasta que mantener S mientras tocas J, K, L salga automático.';
+        document.getElementById('overlaySubtitle').textContent = `Puntaje: ${score} · Combo Máx: ${maxCombo}`;
+        recBox.textContent = 'Recomendación: Baja la velocidad un poco o desactiva el Modo Parcial para practicar este tramo sin morir.';
       } else {
         document.getElementById('overlayIcon').textContent = acc >= 85 ? '🏆' : '👏';
-        document.getElementById('overlayTitle').textContent = '¡Secuencia Completada!';
+        document.getElementById('overlayTitle').textContent = '¡Nivel Completado!';
         document.getElementById('overlaySubtitle').textContent = `Puntaje: ${score} · Combo Máx: ${maxCombo} · Velocidad: ${speedMultiplier.toFixed(2)}x`;
 
-        if (acc >= 88 && speedMultiplier < 1.0) {
-          recBox.textContent = '¡Muy bien! Sube al siguiente escalón de velocidad para acercarte al ritmo real (1.0x).';
-        } else if (acc >= 88 && speedMultiplier >= 1.0) {
-          recBox.textContent = '¡Excelente! Ya dominaste esta secuencia a velocidad real. ¡Ve al juego y grábalo!';
+        if (acc >= 88 && speedMultiplier < 0.85) {
+          const nextSpd = Math.min(1.0, +(speedMultiplier + 0.15).toFixed(2));
+          recBox.textContent = `¡Excelente precisión! Recomendación: Sube la velocidad a ${nextSpd.toFixed(2)}x o avanza al siguiente nivel.`;
+        } else if (acc >= 88) {
+          recBox.textContent = currentLevel < 7
+            ? '¡Dominado! Estás listo para avanzar al Siguiente Nivel.'
+            : '¡Dominado a velocidad real! Ya estás listo para grabarlo en Rhythm Capture.';
         } else {
-          recBox.textContent = 'Buen progreso. Activa el Modo Espera o repite esta sección una vez más para fijar el orden.';
+          recBox.textContent = 'Buen avance. Repite una vez más a esta velocidad o activa el Modo Espera para fijar el orden.';
         }
       }
 
@@ -911,35 +1435,49 @@
     }
 
     // =========================================================================
-    // 9. ZERO-LAG MULTI-KEY INPUT HANDLING
+    // 9. PARTICLES & INPUT HANDLING (KEYBOARD + CANVAS CLICK/TOUCH)
     // =========================================================================
+    function spawnHitExplosion(laneIdx, count = 14) {
+      const p = projectHighway(1.0, laneIdx + 0.5, activeLanes.length);
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = 1.6 + Math.random() * 3.8;
+        particles.push({
+          x: p.x + (Math.random() - 0.5) * p.laneW * 0.5,
+          y: p.y + (Math.random() - 0.5) * 8,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          radius: 2.5 + Math.random() * 4.2,
+          life: 1.0,
+          decay: 0.036 + Math.random() * 0.03,
+          color: Math.random() > 0.35 ? '#fb923c' : '#fde047'
+        });
+      }
+    }
+
     function handleKeyPress(rawKey) {
       const key = rawKey.toLowerCase();
-
-      // Q / W scroll speed controls (exact Rhythm Capture shortcuts)
       if (key === 'q') { setScrollSpeed(scrollSpeed - 0.1); return; }
       if (key === 'w') { setScrollSpeed(scrollSpeed + 0.1); return; }
 
-      const laneIdx = LANES.findIndex(l => l.key === key);
+      const laneIdx = activeLanes.findIndex(l => l.key === key);
       if (laneIdx === -1) return;
       if (pressedKeys.has(key)) return;
       pressedKeys.add(key);
 
       const pad = document.getElementById(`pad-${laneIdx}`);
       if (pad) {
+        const vis = getLaneVisual(laneIdx);
         pad.classList.add('active');
-        pad.style.boxShadow = LANES[laneIdx].isBlue
-          ? '0 0 22px rgba(56, 189, 248, 0.9)'
-          : '0 0 22px rgba(255, 255, 255, 0.85)';
+        pad.style.boxShadow = `0 0 20px ${vis.glowColor}`;
       }
 
       if (!isRunning || isPaused) {
         initAudio();
-        playNoteSound(LANES[laneIdx].freq);
+        playHitSfx(activeLanes[laneIdx].freq);
         return;
       }
 
-      // Wait Mode handling
       if (isWaitingForInput && waitingNotes.length > 0) {
         const match = waitingNotes.find(n => n.lane === laneIdx && !n.hit);
         if (match) {
@@ -947,18 +1485,18 @@
           waitingNotes = waitingNotes.filter(n => !n.hit);
           if (waitingNotes.length === 0) {
             isWaitingForInput = false;
+            syncCustomAudio(true);
           }
           updateWaitUI();
         }
         return;
       }
 
-      // Standard Hit Detection
       let bestNote = null;
       let bestSignedDiff = Infinity;
       for (const note of notes) {
         if (note.lane === laneIdx && !note.hit && !note.missed) {
-          const signedDiff = songTime - note.time; // negative = early, positive = late
+          const signedDiff = songTime - note.time;
           if (Math.abs(signedDiff) < Math.abs(bestSignedDiff)) {
             bestSignedDiff = signedDiff;
             bestNote = note;
@@ -975,7 +1513,7 @@
       const key = rawKey.toLowerCase();
       pressedKeys.delete(key);
 
-      const laneIdx = LANES.findIndex(l => l.key === key);
+      const laneIdx = activeLanes.findIndex(l => l.key === key);
       if (laneIdx === -1) return;
 
       const pad = document.getElementById(`pad-${laneIdx}`);
@@ -984,12 +1522,11 @@
         pad.style.boxShadow = '';
       }
 
-      // Release any active hold note in this lane
       for (const note of notes) {
         if (note.lane === laneIdx && note.holding && !note.completed) {
           note.holding = false;
           note.completed = true;
-          updateSequenceHighlight();
+          updateLiveQueue();
         }
       }
       updateHoldPadIndicators();
@@ -1010,36 +1547,59 @@
       if (absDiff <= PERFECT_WIN) {
         perfectCount++;
         score += 300 + combo * 10;
-        health = Math.min(100, health + 3);
+        health = Math.min(100, health + 2.5);
         showJudgment('Perfect!', 'text-amber-300');
       } else if (signedDiff < 0) {
         goodCount++;
         score += 180 + combo * 5;
-        health = Math.min(100, health + 1.5);
+        health = Math.min(100, health + 1.2);
         showJudgment('Good+', 'text-sky-300');
       } else {
         goodCount++;
         score += 180 + combo * 5;
-        health = Math.min(100, health + 1.5);
-        showJudgment('Good-', 'text-cyan-300');
+        health = Math.min(100, health + 1.2);
+        showJudgment('Good', 'text-emerald-300');
       }
 
       spawnHitExplosion(note.lane, 14);
-      playNoteSound(LANES[note.lane].freq, note.duration > 0);
+      playHitSfx(activeLanes[note.lane].freq);
       updateStatsUI();
       updateHoldPadIndicators();
-      updateSequenceHighlight();
+      updateLiveQueue();
     }
 
+    // Keyboard shortcuts
     window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space' || e.code === 'Enter') {
-        e.preventDefault();
-        startGame();
-        return;
-      }
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.code === 'Space') { e.preventDefault(); startGame(); return; }
+      if (e.key.toLowerCase() === 'r') { e.preventDefault(); restartGame(); return; }
       handleKeyPress(e.key);
     });
     window.addEventListener('keyup', (e) => handleKeyRelease(e.key));
+
+    // Allow clicking/touching lanes directly on the 3D Canvas
+    let activeCanvasKey = null;
+    canvas.addEventListener('pointerdown', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const laneIdx = Math.floor((x / rect.width) * activeLanes.length);
+      if (laneIdx >= 0 && laneIdx < activeLanes.length) {
+        activeCanvasKey = activeLanes[laneIdx].key;
+        handleKeyPress(activeCanvasKey);
+      }
+    });
+    canvas.addEventListener('pointerup', () => {
+      if (activeCanvasKey) {
+        handleKeyRelease(activeCanvasKey);
+        activeCanvasKey = null;
+      }
+    });
+    canvas.addEventListener('pointerleave', () => {
+      if (activeCanvasKey) {
+        handleKeyRelease(activeCanvasKey);
+        activeCanvasKey = null;
+      }
+    });
 
     // =========================================================================
     // 10. UPDATE LOOP & 3D PERSPECTIVE RENDERER
@@ -1056,7 +1616,6 @@
     window.addEventListener('resize', resizeCanvas);
 
     function update(now) {
-      // Update particles even if paused for smooth decay
       for (let i = particles.length - 1; i >= 0; i--) {
         const pt = particles[i];
         pt.x += pt.vx;
@@ -1072,9 +1631,17 @@
 
       if (!isWaitingForInput) {
         songTime += dt * speedMultiplier;
+
+        // Synthesized backing track synced to songTime
+        const currentStep = Math.floor(songTime / (BEAT_SEC / 2));
+        if (currentStep >= 0 && currentStep > lastScheduledStep) {
+          lastScheduledStep = currentStep;
+          playSynthStep(currentStep);
+        }
+        syncCustomAudio(false);
       }
 
-      // Wait Mode freeze check
+      // Wait Mode freeze
       if (waitMode && !isWaitingForInput) {
         const due = notes.filter(n => !n.hit && !n.missed && n.time <= songTime);
         if (due.length > 0) {
@@ -1082,21 +1649,21 @@
           songTime = targetT;
           waitingNotes = notes.filter(n => !n.hit && !n.missed && Math.abs(n.time - targetT) < 0.04);
           isWaitingForInput = true;
+          syncCustomAudio(false);
           updateWaitUI();
         }
       }
 
-      // Update active holds & check misses
+      // Update active holds & misses
       for (const note of notes) {
         if (note.holding && !note.completed) {
-          // Periodic spark while holding
           if (Math.random() < 0.35) spawnHitExplosion(note.lane, 2);
           if (songTime >= note.time + note.duration) {
             note.holding = false;
             note.completed = true;
             score += 200;
             updateHoldPadIndicators();
-            updateSequenceHighlight();
+            updateLiveQueue();
             updateStatsUI();
           }
         }
@@ -1105,11 +1672,11 @@
           note.missed = true;
           missCount++;
           combo = 0;
-          if (examMode) health -= 14;
-          playMissSound();
+          if (examMode) health -= 13;
+          playMissSfx();
           showJudgment('Miss', 'text-rose-400');
           updateStatsUI();
-          updateSequenceHighlight();
+          updateLiveQueue();
 
           if (examMode && health <= 0) {
             showEndScreen(true);
@@ -1120,24 +1687,25 @@
 
       updateProgressUI();
 
-      // End of section check
+      // End of level / section
       if (songTime >= sectionEndTime) {
-        if (loopSection) {
-          notes = buildActiveNotes();
+        if (loopSection && (currentLevel === 6 || currentLevel === 7)) {
+          notes = buildChartForCurrentLevel();
           songTime = Math.max(0, sectionStartTime - 0.6);
-          renderSequenceGuide();
-          updateSequenceHighlight();
+          lastScheduledStep = Math.floor(songTime / (BEAT_SEC / 2));
+          syncCustomAudio(true);
+          updateLiveQueue();
         } else {
           showEndScreen(false);
         }
       }
     }
 
-    function projectHighway(z, laneFloat, laneCount = 6) {
+    function projectHighway(z, laneFloat, laneCount) {
       const topY = canvasH * 0.06;
       const hitY = canvasH * 0.80;
-      const topW = Math.min(canvasW * 0.36, 260);
-      const botW = Math.min(canvasW * 0.88, 620);
+      const topW = Math.min(canvasW * 0.36, 240);
+      const botW = Math.min(canvasW * 0.88, 560);
 
       const p = Math.pow(Math.max(0, z), 1.35);
       const y = topY + p * (hitY - topY);
@@ -1149,17 +1717,23 @@
 
     function draw() {
       ctx.clearRect(0, 0, canvasW, canvasH);
-      const laneCount = 6;
+      const laneCount = activeLanes.length;
+      const isDarkGray6K = (currentLevel === 7);
 
-      // 1. 3D Trapezoid Highway Surface
+      // 1. 3D Highway Surface
       const tl = projectHighway(0, 0, laneCount);
       const tr = projectHighway(0, laneCount, laneCount);
       const bl = projectHighway(1.14, 0, laneCount);
       const br = projectHighway(1.14, laneCount, laneCount);
 
       const bgGrad = ctx.createLinearGradient(0, tl.y, 0, bl.y);
-      bgGrad.addColorStop(0, 'rgba(12, 17, 34, 0.90)');
-      bgGrad.addColorStop(1, 'rgba(20, 28, 52, 0.96)');
+      if (isDarkGray6K) {
+        bgGrad.addColorStop(0, 'rgba(30, 34, 44, 0.92)');
+        bgGrad.addColorStop(1, 'rgba(42, 46, 58, 0.96)');
+      } else {
+        bgGrad.addColorStop(0, 'rgba(15, 18, 36, 0.92)');
+        bgGrad.addColorStop(1, 'rgba(24, 22, 48, 0.98)');
+      }
       ctx.fillStyle = bgGrad;
       ctx.beginPath();
       ctx.moveTo(tl.x, tl.y);
@@ -1169,25 +1743,14 @@
       ctx.closePath();
       ctx.fill();
 
-      // 2. Lane Tints (Subtle blue tint on D & K), Active Beams, Dividers
+      // 2. Lane Tints, Active Beams & Dividers
       for (let i = 0; i < laneCount; i++) {
-        const lane = LANES[i];
+        const lane = activeLanes[i];
+        const vis = getLaneVisual(i);
         const pTL = projectHighway(0, i, laneCount);
         const pTR = projectHighway(0, i + 1, laneCount);
         const pBL = projectHighway(1.14, i, laneCount);
         const pBR = projectHighway(1.14, i + 1, laneCount);
-
-        // Subtle blue lane guide for D (1) and K (4)
-        if (lane.isBlue) {
-          ctx.fillStyle = 'rgba(56, 189, 248, 0.055)';
-          ctx.beginPath();
-          ctx.moveTo(pTL.x, pTL.y);
-          ctx.lineTo(pTR.x, pTR.y);
-          ctx.lineTo(pBR.x, pBR.y);
-          ctx.lineTo(pBL.x, pBL.y);
-          ctx.closePath();
-          ctx.fill();
-        }
 
         const isPressed = pressedKeys.has(lane.key);
         const isHolding = notes.some(n => n.lane === i && n.holding && !n.completed);
@@ -1200,16 +1763,11 @@
             beamGrad.addColorStop(0, 'rgba(251, 146, 60, 0.45)');
             beamGrad.addColorStop(0.65, 'rgba(251, 146, 60, 0.08)');
             beamGrad.addColorStop(1, 'transparent');
-          } else if (lane.isBlue) {
-            beamGrad.addColorStop(0, 'rgba(56, 189, 248, 0.40)');
-            beamGrad.addColorStop(0.65, 'rgba(56, 189, 248, 0.05)');
-            beamGrad.addColorStop(1, 'transparent');
           } else {
-            beamGrad.addColorStop(0, 'rgba(255, 255, 255, 0.32)');
-            beamGrad.addColorStop(0.65, 'rgba(255, 255, 255, 0.04)');
+            beamGrad.addColorStop(0, `${vis.glowColor}55`);
+            beamGrad.addColorStop(0.65, `${vis.glowColor}11`);
             beamGrad.addColorStop(1, 'transparent');
           }
-
           ctx.fillStyle = beamGrad;
           ctx.beginPath();
           ctx.moveTo(pTL.x, pTL.y);
@@ -1221,15 +1779,15 @@
         }
 
         // Divider line
-        ctx.strokeStyle = i === 0 ? 'rgba(56, 189, 248, 0.6)' : (i === 3 ? 'rgba(255, 255, 255, 0.35)' : 'rgba(148, 163, 184, 0.22)');
-        ctx.lineWidth = (i === 0 || i === 3) ? 2 : 1;
+        const isCenterSplit = (i === laneCount / 2);
+        ctx.strokeStyle = i === 0 ? 'rgba(148, 163, 184, 0.55)' : (isCenterSplit ? 'rgba(255, 255, 255, 0.32)' : 'rgba(148, 163, 184, 0.2)');
+        ctx.lineWidth = (i === 0 || isCenterSplit) ? 2 : 1;
         ctx.beginPath();
         ctx.moveTo(pTL.x, pTL.y);
         ctx.lineTo(pBL.x, pBL.y);
         ctx.stroke();
       }
-      // Right outer border
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.6)';
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(tr.x, tr.y);
@@ -1240,9 +1798,9 @@
       const hlLeft = projectHighway(1.0, 0, laneCount);
       const hlRight = projectHighway(1.0, laneCount, laneCount);
       ctx.save();
-      ctx.shadowColor = '#38bdf8';
+      ctx.shadowColor = currentLevel === 6 ? '#a855f7' : '#38bdf8';
       ctx.shadowBlur = 18;
-      ctx.strokeStyle = '#7dd3fc';
+      ctx.strokeStyle = currentLevel === 6 ? '#c084fc' : '#7dd3fc';
       ctx.lineWidth = 5;
       ctx.beginPath();
       ctx.moveTo(hlLeft.x, hlLeft.y);
@@ -1250,39 +1808,38 @@
       ctx.stroke();
       ctx.restore();
 
-      // 4. Lane Letters below Hit Line
+      // 4. Lane Labels below Hit Line
       for (let i = 0; i < laneCount; i++) {
         const center = projectHighway(1.07, i + 0.5, laneCount);
+        const vis = getLaneVisual(i);
         const isHolding = notes.some(n => n.lane === i && n.holding && !n.completed);
-        ctx.fillStyle = isHolding ? '#fb923c' : (LANES[i].isBlue ? '#38bdf8' : '#f8fafc');
+        ctx.fillStyle = isHolding ? '#fb923c' : vis.noteColor;
         ctx.font = '800 14px Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(LANES[i].label, center.x, center.y);
+        ctx.fillText(activeLanes[i].label, center.x, center.y);
       }
 
-      // 5. Notes (Short + Hold)
+      // 5. Notes (Short + Long Holds)
       const visibleWindow = 2.4 / scrollSpeed;
 
       for (const note of notes) {
         if (note.completed || note.missed) continue;
 
-        const lane = LANES[note.lane];
+        const vis = getLaneVisual(note.lane);
         const timeToHit = note.time - songTime;
         const zHead = 1 - (timeToHit / visibleWindow);
 
-        // Hold Note Tail
         if (note.duration > 0) {
           const timeToEnd = (note.time + note.duration) - songTime;
           const zTail = 1 - (timeToEnd / visibleWindow);
-
           if (zTail > 1.14 || zHead < 0) continue;
 
           const clampedHeadZ = note.holding ? 1.0 : Math.min(1.12, Math.max(0, zHead));
           const clampedTailZ = Math.max(0, Math.min(1.12, zTail));
 
           if (clampedHeadZ > clampedTailZ) {
-            const margin = 0.16;
+            const margin = 0.17;
             const pTL = projectHighway(clampedTailZ, note.lane + margin, laneCount);
             const pTR = projectHighway(clampedTailZ, note.lane + 1 - margin, laneCount);
             const pBL = projectHighway(clampedHeadZ, note.lane + margin, laneCount);
@@ -1293,19 +1850,24 @@
             if (note.holding) {
               ctx.shadowColor = '#f97316';
               ctx.shadowBlur = 18;
-              tailGrad.addColorStop(0, lane.isBlue ? '#38bdf8' : '#f8fafc');
+              tailGrad.addColorStop(0, vis.holdStyle === 'pinkPurple' ? '#ec4899' : vis.noteColor);
               tailGrad.addColorStop(0.75, '#fb923c');
               tailGrad.addColorStop(1, '#fef08a');
-            } else if (lane.isBlue) {
+            } else if (vis.holdStyle === 'pinkPurple') {
+              ctx.shadowColor = '#ec4899';
+              ctx.shadowBlur = 12;
+              tailGrad.addColorStop(0, 'rgba(168, 85, 247, 0.78)');
+              tailGrad.addColorStop(1, 'rgba(236, 72, 153, 0.94)');
+            } else if (vis.holdStyle === 'blueTranslucent') {
               ctx.shadowColor = '#38bdf8';
               ctx.shadowBlur = 12;
-              tailGrad.addColorStop(0, 'rgba(56, 189, 248, 0.72)');
-              tailGrad.addColorStop(1, 'rgba(125, 211, 252, 0.95)');
+              tailGrad.addColorStop(0, 'rgba(56, 189, 248, 0.65)');
+              tailGrad.addColorStop(1, 'rgba(125, 211, 252, 0.92)');
             } else {
               ctx.shadowColor = '#ffffff';
-              ctx.shadowBlur = 12;
-              tailGrad.addColorStop(0, 'rgba(226, 232, 240, 0.75)');
-              tailGrad.addColorStop(1, 'rgba(255, 255, 255, 0.96)');
+              ctx.shadowBlur = 10;
+              tailGrad.addColorStop(0, 'rgba(226, 232, 240, 0.65)');
+              tailGrad.addColorStop(1, 'rgba(255, 255, 255, 0.92)');
             }
 
             ctx.fillStyle = tailGrad;
@@ -1316,30 +1878,23 @@
             ctx.lineTo(pBL.x, pBL.y);
             ctx.closePath();
             ctx.fill();
-
-            // Bright border on hold bar
-            ctx.strokeStyle = note.holding ? '#fde047' : (lane.isBlue ? '#bae6fd' : '#ffffff');
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
             ctx.restore();
           }
 
-          // Active golden-orange glow on hit line while holding
           if (note.holding) {
             const pGlow = projectHighway(1.0, note.lane + 0.5, laneCount);
             ctx.save();
             ctx.shadowColor = '#f97316';
-            ctx.shadowBlur = 26;
+            ctx.shadowBlur = 24;
             ctx.fillStyle = '#fde047';
             ctx.beginPath();
-            ctx.ellipse(pGlow.x, pGlow.y, pGlow.laneW * 0.45, 11, 0, 0, Math.PI * 2);
+            ctx.ellipse(pGlow.x, pGlow.y, pGlow.laneW * 0.44, 10, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
             continue;
           }
         }
 
-        // Note Head
         if (zHead < 0 || zHead > 1.12) continue;
 
         const pad = 0.08;
@@ -1349,20 +1904,19 @@
         const noteH = Math.max(8, 16 * pL.scale);
 
         ctx.save();
-        ctx.shadowColor = lane.isBlue ? '#38bdf8' : '#ffffff';
+        ctx.shadowColor = vis.glowColor;
         ctx.shadowBlur = 12;
-        ctx.fillStyle = lane.color;
+        ctx.fillStyle = vis.noteColor;
         ctx.beginPath();
         ctx.roundRect(pL.x, pL.y - noteH / 2, noteW, noteH, 4 * pL.scale);
         ctx.fill();
 
-        // Glossy top highlight
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.48)';
         ctx.fillRect(pL.x + 2, pL.y - noteH / 2 + 2, noteW - 4, Math.max(2, noteH * 0.28));
         ctx.restore();
       }
 
-      // 6. Orange/Gold Hit Explosion Particles
+      // 6. Orange / Fire Hit Explosion Particles
       for (const pt of particles) {
         ctx.save();
         ctx.globalAlpha = Math.max(0, pt.life);
@@ -1386,11 +1940,10 @@
     // 11. INITIALIZATION
     // =========================================================================
     window.onload = function () {
-      renderFingerGuide();
       resizeCanvas();
-      setSpeed(0.40);
+      setSpeed(0.50);
       setScrollSpeed(1.5);
-      resetState(true);
+      changeLevel(7); // Starts on Level 7 (user can switch freely from 1 to 7)
       requestAnimationFrame(gameLoop);
     };
   </script>
